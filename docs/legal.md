@@ -6,8 +6,9 @@ The privacy policy and the terms of use are written once, in Markdown, one file 
 - **The site**: `npm run build` writes `/privacy` and `/terms` in each language from them.
 - **The app** and **the command**: they carry a copy from their release and, when the user opens a text, ask
   `https://mobclean.app/legal/<text>.<language>.md` for the current one, with the `ETag` of the copy they saved
-  (`If-None-Match`; unchanged answers `304`). Offline, they show the copy they have. They never ask at launch or during a
-  scan: the privacy policy says so.
+  (`If-None-Match`; unchanged answers `304`). Offline, they show the last copy they
+  downloaded or, with none, the one from their release. They never ask at launch or during a scan: the privacy policy
+  says so.
 
 Once a released app reads these addresses, never rename or move the files.
 
