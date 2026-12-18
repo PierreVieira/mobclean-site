@@ -186,7 +186,7 @@ test("the demo waits for the terminal to turn into the app, and starts over on t
 for (const width of [320, 375, 768, 1024, 1440]) {
   test(`no sideways scroll at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ["/", "/pt-br/", "/es/", "/pt-br/privacy", "/es/terms"]) {
+    for (const path of ["/", "/pt-br/", "/es/", "/pt-br/cli", "/es/cli", "/pt-br/privacy", "/es/terms"]) {
       await page.goto(path);
       // Text as wide as on the systems with the widest default fonts.
       await page.addStyleTag({ content: ":root { --text: Verdana, 'DejaVu Sans', sans-serif !important; }" });
@@ -196,7 +196,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
 }
 
 for (const colorScheme of ["light", "dark"]) {
-  for (const path of ["/", "/pt-br/", "/es/privacy"]) {
+  for (const path of ["/", "/pt-br/", "/pt-br/cli", "/es/privacy"]) {
     test(`${path} has no accessibility violations in ${colorScheme}`, async ({ page }) => {
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));

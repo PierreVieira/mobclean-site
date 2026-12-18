@@ -8,7 +8,7 @@ import { legal } from "../scripts/legal.mjs";
 
 const read = (path) => readFileSync(path, "utf8");
 const strings = Object.fromEntries(LANGUAGES.map((l) => [l.code, JSON.parse(read(`strings/${l.code}.json`))]));
-const pages = LANGUAGES.flatMap((l) => ["", "privacy", "terms"].map((page) => ({ page, path: l.path + page, language: l })));
+const pages = LANGUAGES.flatMap((l) => ["", "cli", "privacy", "terms"].map((page) => ({ page, path: l.path + page, language: l })));
 const fileOf = (path) => join("dist", path.endsWith("/") ? `${path}index.html` : `${path}.html`);
 
 test("every language has the same strings, none empty", () => {
@@ -22,7 +22,7 @@ test("every language has the same strings, none empty", () => {
 });
 
 test("every string is used", () => {
-  const sources = ["src/index.html", "src/legal.html", "src/404.html", "scripts/build.mjs", "src/demo.js", ...readdirSync("src/parts").map((f) => `src/parts/${f}`)].map(read).join("\n");
+  const sources = ["src/index.html", "src/legal.html", "src/404.html", "src/cli.html", "scripts/build.mjs", "src/demo.js", ...readdirSync("src/parts").map((f) => `src/parts/${f}`)].map(read).join("\n");
   for (const key of Object.keys(strings.en)) {
     const used = sources.includes(`{{${key}}}`) || sources.includes(`"${key}"`) || ["title", "description"].includes(key) || key.startsWith("legal.")
       || key.startsWith("demo.kicker")

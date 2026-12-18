@@ -1,0 +1,101 @@
+{{> head}}<main id="main" class="docs">
+<nav class="toc" aria-label="{{cli.contents}}">
+  <a href="#install">{{cli.install}}</a>
+  <a href="#start">{{cli.start}}</a>
+  <a href="#verdicts">{{cli.verdicts}}</a>
+  <a href="#back">{{cli.back}}</a>
+  <a href="#flags">{{cli.flags}}</a>
+  <a href="#scripts">{{cli.scripts}}</a>
+  <a href="#texts">{{cli.texts}}</a>
+</nav>
+<div>
+  <h1>{{cli.title}}</h1>
+  <p class="lead">{{cli.lead}}</p>
+
+  <h2 id="install">{{cli.install}}</h2>
+  <p>{{cli.installBody}}</p>
+  {{> brew-cli}}
+  <p>{{cli.needs}}</p>
+
+  <h2 id="start">{{cli.start}}</h2>
+  <p>{{cli.startBody}}</p>
+  <dl class="ref">
+    <div><dt><code>mobclean</code></dt><dd>{{cli.scan}}</dd></div>
+    <div><dt><code>mobclean scan --scan-dir ~/StudioProjects</code></dt><dd>{{cli.scanDir}}</dd></div>
+    <div><dt><code>mobclean clean</code></dt><dd>{{cli.clean}}</dd></div>
+    <div><dt><code>mobclean clean --include-review</code></dt><dd>{{cli.cleanReview}}</dd></div>
+    <div><dt><code>mobclean clean --match watch-page</code></dt><dd>{{cli.cleanMatch}}</dd></div>
+    <div><dt><code>mobclean --help</code></dt><dd>{{cli.help}}</dd></div>
+  </dl>
+
+  <h2 id="verdicts">{{cli.verdicts}}</h2>
+  <p>{{cli.verdictsBody}}</p>
+  <dl class="ref short">
+    <div><dt><b class="pill rm" lang="en">REMOVE</b></dt><dd>{{cli.vRemove}}</dd></div>
+    <div><dt><b class="pill rv" lang="en">REVIEW</b></dt><dd>{{cli.vReview}}</dd></div>
+    <div><dt><b class="pill kp" lang="en">KEEP</b></dt><dd>{{cli.vKeep}}</dd></div>
+  </dl>
+
+  <h2 id="back">{{cli.back}}</h2>
+  <p>{{cli.backBody}}</p>
+  <dl class="ref">
+    <div><dt><code>mobclean history</code></dt><dd>{{cli.history}}</dd></div>
+    <div><dt><code>mobclean restore ID</code></dt><dd>{{cli.restore}}</dd></div>
+    <div><dt><code>mobclean restore ID --branch NAME</code></dt><dd>{{cli.restoreBranch}}</dd></div>
+    <div><dt><code>mobclean restore ID --path DIR</code></dt><dd>{{cli.restorePath}}</dd></div>
+    <div><dt><code>mobclean recreate ID</code></dt><dd>{{cli.recreate}}</dd></div>
+  </dl>
+
+  <h2 id="flags">{{cli.flags}}</h2>
+  <p>{{cli.flagsBody}}</p>
+  <h3>{{cli.scanFlags}}</h3>
+  <dl class="ref">
+    <div><dt><code>--repo DIR</code></dt><dd>{{cli.fRepo}}</dd></div>
+    <div><dt><code>--scan-dir DIR</code></dt><dd>{{cli.fScanDir}}</dd></div>
+    <div><dt><code>--worktree-dir DIR</code></dt><dd>{{cli.fWorktreeDir}}</dd></div>
+    <div><dt><code>--device-prefix P</code></dt><dd>{{cli.fPrefix}}</dd></div>
+    <div><dt><code>--min-idle 24h</code></dt><dd>{{cli.fMinIdle}}</dd></div>
+    <div><dt><code>--sim-idle 720h</code></dt><dd>{{cli.fSimIdle}}</dd></div>
+    <div><dt><code>--pr-limit 500</code></dt><dd>{{cli.fPrLimit}}</dd></div>
+    <div><dt><code>--no-fetch</code></dt><dd>{{cli.fNoFetch}}</dd></div>
+    <div><dt><code>--fetch-timeout 60s</code></dt><dd>{{cli.fFetch}}</dd></div>
+    <div><dt><code>--no-discover</code></dt><dd>{{cli.fDiscover}}</dd></div>
+    <div><dt><code>--match TEXT</code></dt><dd>{{cli.fMatch}}</dd></div>
+    <div><dt><code>--all</code></dt><dd>{{cli.fAll}}</dd></div>
+  </dl>
+  <h3>{{cli.cleanFlags}}</h3>
+  <dl class="ref">
+    <div><dt><code>--include-review</code></dt><dd>{{cli.fReview}}</dd></div>
+    <div><dt><code>--id ID</code></dt><dd>{{cli.fId}}</dd></div>
+    <div><dt><code>--keep-branches</code></dt><dd>{{cli.fBranches}}</dd></div>
+    <div><dt><code>--yes</code></dt><dd>{{cli.fYes}}</dd></div>
+  </dl>
+
+  <h2 id="scripts">{{cli.scripts}}</h2>
+  <p>{{cli.scriptsBody}}</p>
+  <dl class="ref">
+    <div><dt><code>mobclean scan --json</code></dt><dd>{{cli.jScan}}</dd></div>
+    <div><dt><code>mobclean clean --id ID --yes --json</code></dt><dd>{{cli.jClean}}</dd></div>
+    <div><dt><code>mobclean history --json</code></dt><dd>{{cli.jHistory}}</dd></div>
+    <div><dt><code>--progress</code></dt><dd>{{cli.jProgress}}</dd></div>
+  </dl>
+  <h3>{{cli.exit}}</h3>
+  <dl class="ref short">
+    <div><dt><code>0</code></dt><dd>{{cli.x0}}</dd></div>
+    <div><dt><code>1</code></dt><dd>{{cli.x1}}</dd></div>
+    <div><dt><code>2</code></dt><dd>{{cli.x2}}</dd></div>
+    <div><dt><code>130, 143</code></dt><dd>{{cli.x130}}</dd></div>
+  </dl>
+  <p><a href="{{> repo}}/blob/main/docs/cli-json.md">{{cli.contract}}</a></p>
+  <p><a href="{{> repo}}/blob/main/skills/mobclean/SKILL.md">{{cli.skill}}</a></p>
+
+  <h2 id="texts">{{cli.texts}}</h2>
+  <p>{{cli.textsBody}}</p>
+  <dl class="ref">
+    <div><dt><code>mobclean privacy</code></dt><dd>{{cli.tPrivacy}}</dd></div>
+    <div><dt><code>mobclean terms --lang pt-BR</code></dt><dd>{{cli.tTerms}}</dd></div>
+    <div><dt><code>mobclean version</code></dt><dd>{{cli.tVersion}}</dd></div>
+  </dl>
+</div>
+</main>
+{{> foot}}
