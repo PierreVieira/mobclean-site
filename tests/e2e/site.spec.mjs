@@ -42,7 +42,30 @@ test("an unknown address answers 404, in the language it is under", async ({ pag
   }
 });
 
-test("nothing but the site itself is asked for while analytics is off", async ({ page }) => {
+// Google's tag is stubbed, so this checks what the site asks of it, not what the tag then does.
+test("on mobclean.app, the tag is set up with consent denied", async ({ page, context, baseURL }) => {
+  // Nothing may reach Google from a test. The routes added later win over this one.
+  await context.route("**", (route) => route.abort());
+  await context.route("https://mobclean.app/**", async (route) => {
+    const { pathname, search } = new URL(route.request().url());
+    await route.fulfill({ response: await route.fetch({ url: new URL(pathname + search, baseURL).href }) });
+  });
+  const tags = [];
+  await context.route("https://www.googletagmanager.com/**", (route) => {
+    tags.push(route.request().url());
+    return route.fulfill({ contentType: "text/javascript", body: "" });
+  });
+  await page.goto("https://mobclean.app/");
+  await expect.poll(() => tags.length).toBe(1);
+  await page.locator(".foot [data-theme-set=dark]").click();
+  const sent = await page.evaluate(() => window.dataLayer.map((entry) => JSON.parse(JSON.stringify([...entry]))));
+  expect(sent[0]).toEqual(["consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" }]);
+  expect(sent).toContainEqual(["config", "G-5Q7NJ3X4MS", { allow_google_signals: false, allow_ad_personalization_signals: false }]);
+  expect(tags[0]).toBe("https://www.googletagmanager.com/gtag/js?id=G-5Q7NJ3X4MS");
+  expect(sent.at(-1)).toEqual(["event", "theme_change", { theme: "dark" }]);
+});
+
+test("away from mobclean.app, nothing but the site itself is asked for", async ({ page }) => {
   const outside = [];
   page.on("request", (request) => { if (!request.url().startsWith("http://localhost:8787/")) outside.push(request.url()); });
   await page.goto("/", { waitUntil: "networkidle" });

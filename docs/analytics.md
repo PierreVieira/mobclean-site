@@ -1,8 +1,8 @@
 # Analytics
 
-The site counts visits with Google Analytics, in a Firebase project of its own, apart from any other product's. It is
-**off**: `MEASUREMENT_ID` in `src/analytics.js` is empty, so no script is loaded and nothing is sent. To turn it on, put
-the web app's measurement id there (`G-…`, public by design) and deploy.
+The site counts visits with Google Analytics, in a Firebase project of its own, `mobclean-site`, with an Analytics
+account of its own, `mobclean`. The measurement id is in `src/analytics.js` (public by design). Only mobclean.app is
+counted: on any other host, such as `npm run dev`, no script is loaded and nothing is sent.
 
 Consent is denied from the start (`consent`, `default`) and never asked for, so there are no cookies, no id kept in the
 browser and no banner. **The price is less complete reports**: Google receives pings with no id, so it can't tell new
