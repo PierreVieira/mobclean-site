@@ -125,6 +125,8 @@ test.describe("story", () => {
     await expect(page.locator("html")).not.toHaveAttribute("data-motion", "on");
     const [term, app] = await Promise.all(["term", "app"].map((l) => page.locator(`[data-layer=${l}]`).boundingBox()));
     expect(app.y).toBeGreaterThan(term.y + term.height - 1);
+    await expect(page.locator("[data-cap=term]")).toBeHidden();
+    await expect(page.locator("[data-cap=app]")).toBeVisible();
   });
 });
 

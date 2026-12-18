@@ -199,6 +199,8 @@ h1 { font: 800 clamp(2.4rem, 4.9vw, 3.95rem)/1.04 var(--display); letter-spacing
 
 .caption { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; }
 .caption p { font: 600 1.125rem/1.4 var(--display); }
+/* With no animation the app is the last window shown, so only its caption stays. */
+html:not([data-motion="on"]) [data-cap="term"] { display: none; }
 .tag { font-size: .8125rem; color: var(--ink-2); }
 
 .pill { display: inline-block; min-width: 92px; padding: 4px 10px; border-radius: 9px; font: 700 .75rem/1.5 var(--text); text-align: center; }
