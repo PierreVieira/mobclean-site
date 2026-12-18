@@ -47,10 +47,10 @@ Borrar la app y la carpeta `~/Library/Application Support/mobclean` borra el his
 
 ## Tus derechos {#rights}
 
-Según la LGPD (art. 18), puedes preguntar si tratamos datos tuyos, verlos, corregirlos, pedir que se borren, oponerte a su uso y reclamar ante la Autoridad Nacional de Protección de Datos de Brasil (ANPD). Como no guardamos nada que diga quién eres, es posible que no podamos encontrar datos tuyos.
+Según la LGPD (art. 18), puedes preguntar si tratamos datos tuyos, verlos, corregirlos, pedir que se borren, oponerte a su uso y reclamar ante la Autoridad Nacional de Protección de Datos de Brasil (ANPD). Salvo que nos hayas escrito, no guardamos nada que diga quién eres, así que es posible que no podamos encontrar datos tuyos.
 
 ## Cambios y contacto {#contact}
 
 Cuando esta política cambia, actualizamos la fecha de arriba. Todas las versiones anteriores quedan en el historial público del sitio, en GitHub.
 
-Dudas sobre esta política o solicitudes sobre tus datos: [quare.software@gmail.com](mailto:quare.software@gmail.com). Para errores e ideas, [abre una issue en GitHub](https://github.com/PierreVieira/mobclean/issues), que es pública: no pongas datos personales en ella.
+Dudas sobre esta política o solicitudes sobre tus datos: [quare.software@gmail.com](mailto:quare.software@gmail.com). Si nos escribes, recibimos tu dirección y tu mensaje por Gmail, un servicio de Google, y los guardamos solo mientras los necesitemos para responderte. Si lo pides, los borramos. Para errores e ideas, [abre una issue en GitHub](https://github.com/PierreVieira/mobclean/issues), que es pública: no pongas datos personales en ella.

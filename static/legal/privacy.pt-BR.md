@@ -47,10 +47,10 @@ Apagar o app e a pasta `~/Library/Application Support/mobclean` apaga o históri
 
 ## Seus direitos {#rights}
 
-Pela LGPD (art. 18), você pode perguntar se tratamos dados seus, acessá-los, corrigi-los, pedir que sejam apagados, se opor ao uso e reclamar à Autoridade Nacional de Proteção de Dados (ANPD). Como não guardamos nada que diga quem você é, pode ser que não consigamos achar dados seus.
+Pela LGPD (art. 18), você pode perguntar se tratamos dados seus, acessá-los, corrigi-los, pedir que sejam apagados, se opor ao uso e reclamar à Autoridade Nacional de Proteção de Dados (ANPD). A não ser que você tenha nos escrito, não guardamos nada que diga quem você é, então pode ser que não consigamos achar dados seus.
 
 ## Mudanças e contato {#contact}
 
 Quando esta política muda, atualizamos a data no topo. Todas as versões anteriores ficam no histórico público do site, no GitHub.
 
-Dúvidas sobre esta política ou pedidos sobre os seus dados: [quare.software@gmail.com](mailto:quare.software@gmail.com). Para erros e ideias, [abra uma issue no GitHub](https://github.com/PierreVieira/mobclean/issues), que é pública: não coloque dados pessoais nela.
+Dúvidas sobre esta política ou pedidos sobre os seus dados: [quare.software@gmail.com](mailto:quare.software@gmail.com). Se você nos escrever, recebemos o seu endereço e a sua mensagem pelo Gmail, um serviço do Google, e os guardamos só enquanto precisarmos deles para responder. Se você pedir, apagamos. Para erros e ideias, [abra uma issue no GitHub](https://github.com/PierreVieira/mobclean/issues), que é pública: não coloque dados pessoais nela.

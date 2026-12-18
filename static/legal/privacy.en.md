@@ -47,10 +47,10 @@ Deleting the app and the folder `~/Library/Application Support/mobclean` erases 
 
 ## Your rights {#rights}
 
-Under the LGPD (art. 18), you can ask whether we handle your data, see it, correct it, have it deleted, object to its use, and complain to Brazil's National Data Protection Authority (ANPD). Since we keep nothing that says who you are, we may not be able to find data about you.
+Under the LGPD (art. 18), you can ask whether we handle your data, see it, correct it, have it deleted, object to its use, and complain to Brazil's National Data Protection Authority (ANPD). Unless you wrote to us, we keep nothing that says who you are, so we may not be able to find data about you.
 
 ## Changes and contact {#contact}
 
 When this policy changes, we update the date at the top. Every earlier version stays in the site's public history on GitHub.
 
-Questions about this policy or requests about your data: [quare.software@gmail.com](mailto:quare.software@gmail.com). For bugs and ideas, [open an issue on GitHub](https://github.com/PierreVieira/mobclean/issues), which is public: don't put personal data in it.
+Questions about this policy or requests about your data: [quare.software@gmail.com](mailto:quare.software@gmail.com). If you write to us, we get your address and your message through Gmail, a Google service, and keep them only while we need them to answer you. Ask us and we delete them. For bugs and ideas, [open an issue on GitHub](https://github.com/PierreVieira/mobclean/issues), which is public: don't put personal data in it.
