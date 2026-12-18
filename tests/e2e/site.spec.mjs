@@ -77,7 +77,7 @@ test("before the release, nothing offers to install", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".badge")).toHaveText("Coming soon");
   await expect(page.locator(".ways .soon")).toHaveCount(2);
-  for (const path of ["/", "/cli"]) {
+  for (const path of ["/", "/cli", "/pt-br/", "/pt-br/cli", "/es/", "/es/cli"]) {
     await page.goto(path);
     await expect(page.locator("[data-copy^=brew], a[href*='/releases/latest']")).toHaveCount(0);
   }

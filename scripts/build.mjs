@@ -13,7 +13,7 @@ export const ORIGIN = "https://mobclean.app";
 export const REPO = "https://github.com/PierreVieira/mobclean";
 // False until mobclean 1.0.0 is out: the pages then say it is coming, instead of offering a download and commands that
 // don't work yet. RELEASED=true in the environment shows how they look after it.
-export const RELEASED = process.env.RELEASED === "true";
+export const RELEASED = process.env.RELEASED ? process.env.RELEASED === "true" : false;
 export const LANGUAGES = [
   { code: "en", path: "/", name: "English" },
   { code: "pt-BR", path: "/pt-br/", name: "Português (Brasil)" },
@@ -28,6 +28,7 @@ const escape = (text) => text.replace(/[&<>"]/g, (c) => ESCAPES[c]);
 // built here, or the template src/parts/<name>.html. An unknown key stops the build.
 function render(template, language, strings, blocks) {
   const kept = template.replace(/\{\{#(released|soon)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, when, text) => ((when === "released") === RELEASED ? text : ""));
+  if (/\{\{[#/]/.test(kept)) throw new Error("A {{#released}} or {{#soon}} is left open or inside another one");
   return kept.replace(/\{\{(>?)\s*([\w.-]+)(?:\s+([\w.]+))?\s*\}\}/g, (_, block, key, value) => {
     if (block) return blocks[key] ?? render(read(`src/parts/${key}.html`).trimEnd(), language, strings, blocks);
     if (key === "gb") {

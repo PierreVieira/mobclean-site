@@ -1,6 +1,6 @@
 # mobclean-site
 
-The landing page of [mobclean](https://github.com/PierreVieira/mobclean), at mobclean.app from the release of 1.0.0.
+The landing page of [mobclean](https://github.com/PierreVieira/mobclean), at mobclean.app.
 
 Plain HTML, CSS and JavaScript, served by a Cloudflare Worker with static assets. `scripts/build.mjs` writes one page
 per language to `dist/` from `src/` and `strings/<language>.json`: `/` (English), `/pt-br/` and `/es/`. Each has its
@@ -26,7 +26,8 @@ npm run test:html   # HTML validity
 npm run test:e2e    # Chromium and WebKit, and Firefox in CI: pickers, copy, download notice, story, accessibility, narrow screens
 ```
 
-The last one needs `npx playwright install chromium webkit` once, and uses a `npm run dev` that is already running.
+The copy and download checks run once `RELEASED` is `true` in `scripts/build.mjs`
+([why](docs/deploy.md#before-the-release-of-100)). The last one needs `npx playwright install chromium webkit` once, and uses a `npm run dev` that is already running.
 
 `main` takes changes only through pull requests with those checks green. Claude also reviews each pull request when it
 opens ([Quartel-Enterprise/ai-review](https://github.com/Quartel-Enterprise/ai-review), as in the mobclean repository):
