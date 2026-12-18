@@ -114,6 +114,61 @@ test.describe("story", () => {
   });
 });
 
+test.describe("demo", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+  test("cleans what is ticked, keeps the rest, and starts over", async ({ page }) => {
+    await page.goto("/");
+    const demo = page.getByRole("group", { name: /Demo of the mobclean app/ });
+    await expect(demo.locator("[data-clean]")).toHaveText("Clean 3 items · 7.3 GB…");
+    await demo.getByRole("checkbox", { name: "shared-strings" }).uncheck();
+    await demo.getByRole("checkbox", { name: "mac-app-sandbox" }).check();
+    await demo.locator("[data-clean]").click();
+
+    const sheet = demo.getByRole("alertdialog");
+    await expect(sheet).toContainText("Remove 3 items?");
+    await expect(sheet).toContainText("Frees 7.6 GB.");
+    await expect(sheet).toContainText("never pushed");
+    await sheet.getByRole("button", { name: "Remove 3 items" }).click();
+    await expect(sheet).toContainText("All 3 items removed.");
+    await sheet.getByRole("button", { name: "Close" }).click();
+
+    await expect(demo.locator("[data-list=worktrees] [data-row]")).toHaveCount(3);
+    await demo.getByRole("button", { name: /^History/ }).click();
+    await expect(demo.locator("[data-list=history] [data-row]")).toHaveCount(3);
+    await demo.getByRole("button", { name: "Start over" }).click();
+    await expect(demo.locator("[data-clean]")).toHaveText("Clean 3 items · 7.3 GB…");
+  });
+
+  test("an item to keep can't be ticked, and Escape cancels", async ({ page }) => {
+    await page.goto("/");
+    const demo = page.locator("[data-demo]");
+    await expect(demo.getByRole("checkbox", { name: "ios-runner-retry" })).toHaveCount(0);
+    await demo.getByRole("button", { name: /ios-runner-retry/ }).click();
+    await expect(demo.locator("[data-detail]")).toContainText("KEEP");
+    await demo.locator("[data-clean]").click();
+    await page.keyboard.press("Escape");
+    await expect(demo.locator("[data-sheet]")).toBeHidden();
+    await expect(demo.locator("[data-clean]")).toBeFocused();
+  });
+});
+
+test("the demo waits for the terminal to turn into the app, and starts over on the way back", async ({ page }) => {
+  await page.goto("/");
+  const demo = page.locator("[data-demo]");
+  await expect(demo).toHaveAttribute("inert", "");
+  const end = () => page.evaluate(() => { const s = document.querySelector("[data-story]"); scrollTo(0, s.offsetTop + s.offsetHeight - innerHeight); });
+  await end();
+  await expect(demo).not.toHaveAttribute("inert", "");
+  await demo.locator("[data-clean]").click();
+  await demo.locator("[data-sheet-ok]").click();
+  await expect(demo.locator("[data-sheet-title]")).toHaveText("All 3 items removed.");
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(demo).toHaveAttribute("inert", "");
+  await end();
+  await expect(demo.locator("[data-clean]")).toHaveText("Clean 3 items · 7.3 GB…");
+});
+
 for (const width of [320, 375, 768, 1024, 1440]) {
   test(`no sideways scroll at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

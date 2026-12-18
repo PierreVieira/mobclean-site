@@ -22,9 +22,11 @@ test("every language has the same strings, none empty", () => {
 });
 
 test("every string is used", () => {
-  const sources = ["src/index.html", "src/legal.html", "scripts/build.mjs", ...readdirSync("src/parts").map((f) => `src/parts/${f}`)].map(read).join("\n");
+  const sources = ["src/index.html", "src/legal.html", "scripts/build.mjs", "src/demo.js", ...readdirSync("src/parts").map((f) => `src/parts/${f}`)].map(read).join("\n");
   for (const key of Object.keys(strings.en)) {
-    const used = sources.includes(`{{${key}}}`) || sources.includes(`"${key}"`) || ["title", "description"].includes(key) || key.startsWith("legal.");
+    const used = sources.includes(`{{${key}}}`) || sources.includes(`"${key}"`) || ["title", "description"].includes(key) || key.startsWith("legal.")
+      || key.startsWith("demo.kicker")
+      || (key.startsWith("demo.") && key.endsWith("1") && sources.includes(`"${key.slice(0, -1)}"`));
     assert.ok(used, `${key} isn't used`);
   }
 });

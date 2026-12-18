@@ -39,7 +39,7 @@ export function build() {
   // `wrangler dev` may be building at the same time.
   rmSync(dist, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   cpSync(join(root, "static"), dist, { recursive: true });
-  for (const file of ["site.css", "site.js"]) cpSync(join(root, "src", file), join(dist, file));
+  for (const file of ["site.css", "site.js", "demo.js"]) cpSync(join(root, "src", file), join(dist, file));
   const boot = `<script>${read("src/boot.js").trim()}</script>`;
   const shapes = {};
 
@@ -60,6 +60,8 @@ export function build() {
         home: language.path,
         url: ORIGIN + language.path + page,
         repo: REPO,
+        // What src/demo.js writes as the demo changes.
+        "demo-strings": JSON.stringify(Object.fromEntries(Object.entries(strings).filter(([key]) => /^demo\.|^app\.gb$/.test(key)))).replaceAll("<", "\\u003c"),
         "brew-app": brew("mobclean"),
         "brew-cli": brew("mobclean-cli"),
         boot,

@@ -150,6 +150,11 @@ function story(section) {
       to.style.transform = `translate(${x * (across - 1)}px, ${y * (down - 1)}px)`;
       if (kind === "s") from.style.opacity = to.style.opacity = Math.max(1 - span(t, 0, .22), span(t, .8, 1));
     });
+    // The demo works once the app is all there. Scrolling back to the terminal starts it over.
+    if (app.inert !== p < .62) {
+      app.inert = p < .62;
+      if (app.inert) app.dispatchEvent(new Event("demo-reset"));
+    }
     app.style.setProperty("--built", span(p, .48, .62));
     const shown = smooth(span(p, .66, .78));
     detail.style.opacity = shown;
@@ -206,3 +211,4 @@ function type(term) {
 
 const section = document.querySelector("[data-story]");
 if (section && document.documentElement.dataset.motion === "on") story(section);
+else if (section) section.querySelector('[data-layer="app"]').inert = false;
