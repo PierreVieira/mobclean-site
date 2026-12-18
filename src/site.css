@@ -51,11 +51,11 @@
 [data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 20px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 20px); }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 h1, p, dl, dd { margin: 0; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
-.skip { position: absolute; left: 12px; top: -80px; z-index: 10; padding: 10px 16px; background: var(--accent); color: var(--accent-ink); border-radius: 10px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 30; padding: 10px 16px; background: var(--accent); color: var(--accent-ink); border-radius: 10px; }
 .skip:focus { top: 12px; }
 
 /* Header */
@@ -64,16 +64,18 @@ h1, p, dl, dd { margin: 0; }
 .top-in { display: flex; align-items: center; gap: 12px; height: var(--bar); max-width: 1176px; margin: 0 auto; padding: 0 var(--gutter); }
 .links { display: flex; margin: 0 auto 0 20px; }
 .links a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 22px; color: var(--ink-2); font-size: .9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.links a[aria-current] { color: var(--ink); }
 .links a:hover { color: var(--ink); background: var(--quiet); }
 /* The hero has its own download: this one comes when that one is out of sight. */
 .top .get { min-height: 40px; padding: 0 18px; font-size: .9375rem; white-space: nowrap; }
 [data-motion="on"] .top .get { transition: opacity .2s, visibility .2s, transform .18s; }
-.top:not([data-past]) .get { opacity: 0; visibility: hidden; }
+html[data-theme] .top:not([data-past]) .get { opacity: 0; visibility: hidden; }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 700 1.25rem var(--display); color: inherit; text-decoration: none; }
 .ico { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ico.solid { fill: currentColor; stroke: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tools { display: flex; align-items: center; gap: 4px; margin-right: -10px; }
+.tools { display: flex; align-items: center; gap: 4px; }
+.tools:last-child { margin-right: -10px; }
 .tool { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 22px; color: var(--ink-2); font-size: .9375rem; font-weight: 600; text-decoration: none; cursor: pointer; }
 .tool:hover, [open] > .tool { color: var(--ink); background: var(--quiet); }
 .tool:focus-visible { border-radius: 22px; }
@@ -269,7 +271,8 @@ html:not([data-motion="on"]) {
 .faq details p { max-width: 64ch; margin: 0 40px 20px 0; color: var(--ink-2); overflow-wrap: break-word; }
 
 /* Install, and what stays on the Mac */
-.block { max-width: 1176px; margin: 0 auto; padding: clamp(56px, 10vh, 112px) var(--gutter) 0; }
+/* They bring their own room above, which the header may take. */
+.block { scroll-margin-top: calc(-1 * var(--bar)); max-width: 1176px; margin: 0 auto; padding: clamp(56px, 10vh, 112px) var(--gutter) 0; }
 .block .lead { max-width: 60ch; margin-top: 14px; }
 .block a, .note a { color: var(--link); text-underline-offset: 3px; }
 h3 { margin: 0; font: 700 1.375rem/1.25 var(--display); }
@@ -324,7 +327,7 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 /* Privacy policy and terms */
 .legal { max-width: calc(44rem + 2 * var(--gutter)); margin: 0 auto; padding: clamp(24px, 6vh, 64px) var(--gutter) 96px; overflow-wrap: break-word; }
 .legal h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
-.legal h2 { margin-top: 48px; font-size: 1.5rem; scroll-margin-top: var(--bar); }
+.legal h2 { margin-top: 48px; font-size: 1.5rem; }
 .legal p, .legal ul { margin: 14px 0 0; }
 .legal ul { padding-left: 1.2em; }
 .legal li + li { margin-top: 8px; }
@@ -344,7 +347,7 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 .toc a { display: flex; align-items: center; min-height: 40px; color: var(--ink-2); font-size: .9375rem; text-decoration: none; }
 .toc a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .docs h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
-.docs h2 { margin-top: 60px; font-size: 1.75rem; scroll-margin-top: var(--bar); }
+.docs h2 { margin-top: 60px; font-size: 1.75rem; }
 .docs h3 { margin-top: 32px; font-size: 1.1875rem; }
 .docs p { max-width: 66ch; margin-top: 12px; color: var(--ink-2); }
 .docs p a { color: var(--link); text-underline-offset: 3px; }
@@ -386,7 +389,7 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
   100% { opacity: 0; transform: translate(var(--dx, 14px), -88px) scale(1.15); }
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1140px) {
   .links { display: none; }
   .top .tools { margin-left: auto; }
 }
@@ -403,8 +406,10 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 @media (max-width: 640px) {
   :root { --bar: 56px; --cap: 98px; }
   /* Room for the download: the footer has the link to GitHub too. */
-  .top:has(.get) a.tool { display: none; }
+  .top[data-past]:has(.get) a.tool { display: none; }
+  .top:not([data-past]) .get { display: none; }
   .top .get { padding: 0 14px; }
+  .top-in { gap: 4px; }
   .top .tool span { display: none; }
   .tools { gap: 0; }
   .tool { padding: 0 8px; }
@@ -442,4 +447,5 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 }
 @media (max-width: 350px) {
   .top .get { display: none; }
+  .top[data-past]:has(.get) a.tool { display: flex; }
 }

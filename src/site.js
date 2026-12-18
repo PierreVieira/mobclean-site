@@ -78,6 +78,7 @@ const header = () => {
   bar.toggleAttribute("data-past", !heroButtons || heroButtons.getBoundingClientRect().bottom < bar.offsetHeight);
 };
 addEventListener("scroll", header, { passive: true });
+addEventListener("resize", header);
 header();
 
 // Outside macOS a download opens a notice instead, which offers the link to send to a Mac.

@@ -179,6 +179,28 @@ test.describe("header", () => {
     });
   }
 
+  test("fits its width, whatever it holds", async ({ page }) => {
+    for (const width of [320, 360, 375, 640, 1024, 1141, 1280]) {
+      await page.setViewportSize({ width, height: 700 });
+      for (const path of ["/", "/pt-br/", "/es/cli"]) {
+        await page.goto(path);
+        await page.evaluate(() => scrollTo(0, 1200));
+        // The page clips what overflows it, so a scroll width wouldn't tell.
+        const right = await page.evaluate(() => Math.max(...[...document.querySelectorAll(".top a, .top summary")].filter((e) => e.checkVisibility()).map((e) => e.getBoundingClientRect().right)));
+        expect(right, `${path} at ${width}`).toBeLessThanOrEqual(width);
+      }
+    }
+  });
+
+  test("leaves the link to skip it in sight", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".skip").focus();
+    expect(await page.evaluate(() => {
+      const box = document.querySelector(".skip").getBoundingClientRect();
+      return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2).className;
+    })).toBe("skip");
+  });
+
   test("offers the download once the hero's is out of sight", async ({ page }) => {
     test.skip(!RELEASED);
     await page.goto("/");
