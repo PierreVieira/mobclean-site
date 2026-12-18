@@ -12,7 +12,7 @@ updated: 2026-12-18
 
 ## Quiénes somos {#who}
 
-mobclean es una herramienta gratuita y de código abierto hecha por **Pierre Vieira** (“nosotros”), que responde por los datos descritos aquí. Esta política cubre la app mobclean, el comando `mobclean` y el sitio mobclean.app. Sigue la Ley General de Protección de Datos de Brasil (Ley 13.709/2018, la LGPD).
+mobclean es una herramienta gratuita y de código abierto hecha por **PI Software LTDA** (Quartel Enterprise, “nosotros”), que responde por los datos descritos aquí. Esta política cubre la app mobclean, el comando `mobclean` y el sitio mobclean.app. Sigue la Ley General de Protección de Datos de Brasil (Ley 13.709/2018, la LGPD).
 
 ## Lo que se queda en tu Mac {#mac}
 

@@ -12,7 +12,7 @@ updated: 2026-12-18
 
 ## Aceptación {#accept}
 
-Estos términos son entre tú y **Pierre Vieira** (“nosotros”) para el uso de la app mobclean, el comando `mobclean` y el sitio mobclean.app. Al usarlos, aceptas estos términos y declaras que leíste la [Política de privacidad](/privacy). Si no estás de acuerdo, no los uses.
+Estos términos son entre tú y **PI Software LTDA** (Quartel Enterprise, “nosotros”) para el uso de la app mobclean, el comando `mobclean` y el sitio mobclean.app. Al usarlos, aceptas estos términos y declaras que leíste la [Política de privacidad](/privacy). Si no estás de acuerdo, no los uses.
 
 ## La licencia {#license}
 
