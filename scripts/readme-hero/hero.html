@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!--
+  The README's opening image (generate.mjs): the page at a desktop's width in a browser window, and at a phone's width
+  in a phone. Transparent around the devices, so it sits on GitHub's page in either theme.
+-->
+<html data-theme="{{theme}}">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bar: #e8eaed; --field: #fff; --text: #3c4043; --edge: rgb(0 0 0 / .12); --frame: #d4d4d8; }
+  :root[data-theme="dark"] { --bar: #1f1f1f; --field: #2b2b2b; --text: #e3e3e3; --edge: rgb(255 255 255 / .1); --frame: #3f3f46; }
+  * { box-sizing: border-box; margin: 0; }
+  body { position: relative; width: 1280px; height: 720px; overflow: hidden; background: transparent; font: 13px system-ui, sans-serif; }
+  .browser { position: absolute; left: 24px; top: 18px; width: 1040px; border-radius: 12px; overflow: hidden; background: var(--bar); box-shadow: 0 22px 48px rgb(0 0 0 / .3), 0 0 0 1px var(--edge); }
+  .bar { display: flex; align-items: center; height: 40px; padding: 0 14px; }
+  .lights { display: flex; gap: 7px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .lights i:nth-child(2) { background: #febc2e; }
+  .lights i:nth-child(3) { background: #28c840; }
+  .field { display: grid; place-items: center; width: 420px; height: 26px; margin: 0 auto; border-radius: 13px; background: var(--field); color: var(--text); }
+  img { display: block; }
+  .browser img { width: 1040px; height: 650px; }
+  .phone { position: absolute; right: 24px; bottom: 18px; padding: 9px; border-radius: 46px; background: var(--frame); box-shadow: 0 26px 56px rgb(0 0 0 / .4), 0 0 0 1px var(--edge); }
+  .phone img { width: 270px; height: 584px; border-radius: 37px; }
+</style>
+</head>
+<body>
+  <div class="browser">
+    <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="field">mobclean.app</div></div>
+    <img src="data:image/png;base64,{{desktop}}" alt="">
+  </div>
+  <div class="phone"><img src="data:image/png;base64,{{phone}}" alt=""></div>
+</body>
+</html>

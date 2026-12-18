@@ -1,6 +1,11 @@
-# mobclean-site
+# mobclean.app
 
-The landing page of [mobclean](https://github.com/PierreVieira/mobclean), at mobclean.app.
+<a href="docs/images/readme-hero-light.webp#gh-light-mode-only"><img alt="mobclean.app in a desktop browser and on a phone: the title &quot;Free the disk AI coding agents fill on your Mac&quot; and the terminal that turns into the app" src="docs/images/readme-hero-light.webp#gh-light-mode-only"></a>
+<a href="docs/images/readme-hero-dark.webp#gh-dark-mode-only"><img alt="mobclean.app in a desktop browser and on a phone: the title &quot;Free the disk AI coding agents fill on your Mac&quot; and the terminal that turns into the app" src="docs/images/readme-hero-dark.webp#gh-dark-mode-only"></a>
+
+**[mobclean.app](https://mobclean.app)** is the landing page of [mobclean](https://github.com/PierreVieira/mobclean),
+which frees the disk AI coding agents fill on a mobile developer's Mac. In English, Portuguese (Brazil) and Spanish,
+light and dark. A terminal scan turns into the app as the page scrolls, and then the app works as a demo.
 
 Plain HTML, CSS and JavaScript, served by a Cloudflare Worker with static assets. `scripts/build.mjs` writes one page
 per language to `dist/` from `src/` and `strings/<language>.json`: `/` (English), `/pt-br/` and `/es/`. Each has its
@@ -14,7 +19,8 @@ npm run dev   # http://localhost:8787
 ```
 
 More: [deploying and launch day](docs/deploy.md), [analytics and its events](docs/analytics.md),
-[legal texts](docs/legal.md). `npm run social` draws the images of shared links again.
+[legal texts](docs/legal.md). After a change to the look, `npm run social` draws the images of shared links again, and
+`npm run readme-hero` the image above, which is the page itself.
 
 ## Checks
 

@@ -8,7 +8,8 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:html": "html-validate 'dist/**/*.html'",
     "test:e2e": "playwright test",
-    "social": "node scripts/social.mjs"
+    "social": "node scripts/social.mjs",
+    "readme-hero": "node scripts/readme-hero/generate.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
