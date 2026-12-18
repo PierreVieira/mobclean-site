@@ -41,6 +41,12 @@ O GitHub trata esses pedidos conforme a política dele, e cada servidor git conf
 
 A base para contar visitas, medir a velocidade das páginas e manter o site seguro é o legítimo interesse (LGPD, art. 7º, IX). O Google e a Cloudflare podem tratar esses dados fora do Brasil, principalmente nos Estados Unidos, com as garantias do artigo 33 da LGPD. Não vendemos dados.
 
+## Se você nos escrever {#email}
+
+Recebemos o seu endereço e a sua mensagem pelo Gmail, um serviço do Google, e os usamos só para responder e acompanhar o que você pediu. Guardamos enquanto precisarmos deles para isso. Se você pedir, apagamos.
+
+A base é o legítimo interesse (LGPD, art. 7º, IX) e, nos pedidos sobre os seus dados, a nossa obrigação legal de responder (art. 7º, II). O Google pode guardar esses dados fora do Brasil, com as garantias do artigo 33 da LGPD.
+
 ## Como apagar {#erase}
 
 Apagar o app e a pasta `~/Library/Application Support/mobclean` apaga o histórico. Nos ajustes do app você deixa de usar o acesso ao GitHub, e pode revogá-lo no GitHub quando quiser. O trabalho salvo em `refs/mobclean` está nos seus repositórios, e é você quem decide apagá-lo. Para apagar as escolhas do site, limpe os dados dele no navegador.
@@ -53,4 +59,4 @@ Pela LGPD (art. 18), você pode perguntar se tratamos dados seus, acessá-los, c
 
 Quando esta política muda, atualizamos a data no topo. Todas as versões anteriores ficam no histórico público do site, no GitHub.
 
-Dúvidas sobre esta política ou pedidos sobre os seus dados: [quare.software@gmail.com](mailto:quare.software@gmail.com). Se você nos escrever, recebemos o seu endereço e a sua mensagem pelo Gmail, um serviço do Google, e os guardamos só enquanto precisarmos deles para responder. Se você pedir, apagamos. Para erros e ideias, [abra uma issue no GitHub](https://github.com/PierreVieira/mobclean/issues), que é pública: não coloque dados pessoais nela.
+Dúvidas sobre esta política ou pedidos sobre os seus dados: [quare.software@gmail.com](mailto:quare.software@gmail.com). Para erros e ideias, [abra uma issue no GitHub](https://github.com/PierreVieira/mobclean/issues), que é pública: não coloque dados pessoais nela.
