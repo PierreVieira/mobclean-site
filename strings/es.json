@@ -9,7 +9,7 @@
   "hero.copy": "Copiar el comando",
   "hero.copied": "Copiado",
   "hero.needs": "Gratis, de código abierto, y ningún dato tuyo sale del Mac. Necesita macOS 26 o posterior.",
-  "hero.phone": "mobclean funciona en un Mac. Envíate el enlace.",
+  "hero.phone": "Gratis, de código abierto, y ningún dato tuyo sale del Mac. Solo funciona en un Mac.",
   "hero.share": "Compartir el enlace",
   "hero.copyLink": "Copiar el enlace",
   "story.term": "Empieza con un comando.",
@@ -97,5 +97,9 @@
   "data.git": "Tus repositorios",
   "data.gitBody": "Ejecuta git fetch antes de un análisis, como harías tú.",
   "data.updates": "Versiones nuevas",
-  "data.updatesBody": "Descarga las actualizaciones de la app desde GitHub y, cuando los abres, la política de privacidad y los términos actuales de este sitio."
+  "data.updatesBody": "Descarga las actualizaciones de la app desde GitHub y, cuando los abres, la política de privacidad y los términos actuales de este sitio.",
+  "notice.title": "mobclean solo funciona en un Mac",
+  "notice.body": "Este dispositivo no parece serlo, así que la descarga no se abrirá aquí. Envía el enlace a tu Mac e instálalo allí.",
+  "notice.anyway": "Descargar de todos modos",
+  "notice.close": "Cerrar"
 }

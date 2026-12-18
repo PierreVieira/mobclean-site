@@ -9,7 +9,7 @@
   "hero.copy": "Copiar o comando",
   "hero.copied": "Copiado",
   "hero.needs": "Gratuito, de código aberto, e nenhum dado seu sai do Mac. Precisa do macOS 26 ou superior.",
-  "hero.phone": "O mobclean roda no Mac. Mande o link para você.",
+  "hero.phone": "Gratuito, de código aberto, e nenhum dado seu sai do Mac. Só funciona no Mac.",
   "hero.share": "Compartilhar o link",
   "hero.copyLink": "Copiar o link",
   "story.term": "Começa com um comando.",
@@ -97,5 +97,9 @@
   "data.git": "Seus repositórios",
   "data.gitBody": "Roda git fetch antes de uma análise, como você faria.",
   "data.updates": "Versões novas",
-  "data.updatesBody": "Baixa as atualizações do app pelo GitHub e, quando você os abre, a política de privacidade e os termos atuais deste site."
+  "data.updatesBody": "Baixa as atualizações do app pelo GitHub e, quando você os abre, a política de privacidade e os termos atuais deste site.",
+  "notice.title": "O mobclean só funciona no Mac",
+  "notice.body": "Este aparelho não parece ser um, então o download não vai abrir aqui. Mande o link para o seu Mac e instale por lá.",
+  "notice.anyway": "Baixar mesmo assim",
+  "notice.close": "Fechar"
 }

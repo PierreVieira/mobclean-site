@@ -3,8 +3,8 @@
   <h1>{{hero.title}}</h1>
   <div class="hero-side">
     <p class="lead">{{hero.body}}</p>
-    <div class="cta on-mac">
-      <a class="button" href="{{> repo}}/releases/latest">{{hero.download}}</a>
+    <div class="cta">
+      <a class="button" href="{{> repo}}/releases/latest" data-mac-only>{{> download}}{{hero.download}}</a>
       <a class="button quiet" href="{{> repo}}">{{> github}}{{hero.source}}</a>
     </div>
     <div class="brew on-mac">
@@ -12,10 +12,6 @@
       {{> brew-app}}
     </div>
     <p class="note on-mac">{{hero.needs}} <a href="#install">{{hero.justCli}}</a></p>
-    <div class="cta on-other">
-      <button class="button" type="button" data-share>{{hero.share}}</button>
-      <button class="button quiet" type="button" data-copy="https://mobclean.app/" data-done="{{hero.copied}}"><span aria-live="polite">{{hero.copyLink}}</span></button>
-    </div>
     <p class="note on-other">{{hero.phone}}</p>
   </div>
 </section>
@@ -111,7 +107,7 @@
         <li>{{install.appUpdates}}</li>
       </ul>
       {{> brew-app}}
-      <p class="or"><a href="{{> repo}}/releases/latest">{{install.appDownload}}</a></p>
+      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only>{{install.appDownload}}</a></p>
     </div>
     <div>
       <h3>{{install.cli}}</h3>
@@ -123,7 +119,7 @@
         <li>{{install.cliUpdates}}</li>
       </ul>
       {{> brew-cli}}
-      <p class="or"><a href="{{> repo}}/releases/latest">{{install.cliDownload}}</a></p>
+      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only>{{install.cliDownload}}</a></p>
     </div>
   </div>
   <p class="note">{{install.both}}</p>
@@ -156,4 +152,17 @@
   </div>
 </section>
 </main>
+
+<dialog class="notice" data-notice aria-labelledby="notice-title">
+  <h2 id="notice-title">{{notice.title}}</h2>
+  <p>{{notice.body}}</p>
+  <div class="cta">
+    <button class="button" type="button" data-share>{{hero.share}}</button>
+    <button class="button quiet" type="button" data-copy="https://mobclean.app/" data-done="{{hero.copied}}"><span aria-live="polite">{{hero.copyLink}}</span></button>
+  </div>
+  <form method="dialog">
+    <a href="{{> repo}}/releases/latest" data-anyway>{{notice.anyway}}</a>
+    <button>{{notice.close}}</button>
+  </form>
+</dialog>
 {{> foot}}

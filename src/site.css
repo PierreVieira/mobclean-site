@@ -203,6 +203,14 @@ h3 { margin: 0; font: 700 1.375rem/1.25 var(--display); }
 .data dt { font-weight: 600; }
 .data dd { color: var(--ink-2); }
 
+/* Outside macOS, instead of a download */
+.notice { width: min(460px, 100vw - 32px); padding: 28px; border: 0; border-radius: 24px; background: var(--pop); color: var(--ink); box-shadow: var(--shadow); }
+.notice::backdrop { background: rgb(4 14 21 / .55); }
+.notice h2 { font-size: 1.5rem; }
+.notice p { margin-top: 10px; color: var(--ink-2); }
+.notice form { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; margin: 16px 0 -10px; }
+.notice form > * { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font: 600 1rem var(--text); text-underline-offset: 3px; cursor: pointer; }
+
 /* Open source */
 .source { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 40px; align-items: end; max-width: 1176px; margin: 0 auto; padding: clamp(56px, 10vh, 112px) var(--gutter) clamp(72px, 13vh, 136px); }
 h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); letter-spacing: -.02em; text-wrap: balance; }

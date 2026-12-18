@@ -66,6 +66,24 @@ document.querySelectorAll("[data-share]").forEach((button) => {
   });
 });
 
+// Outside macOS a download opens a notice instead, which offers the link to send to a Mac.
+const notice = document.querySelector("[data-notice]");
+if (notice && document.documentElement.dataset.device !== "mac") {
+  document.querySelectorAll("[data-mac-only]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      notice.querySelector("[data-anyway]").href = link.href;
+      notice.showModal();
+    });
+  });
+  // The backdrop is the dialog's own, outside its box.
+  notice.addEventListener("click", (event) => {
+    const box = notice.getBoundingClientRect();
+    const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+    if (event.target === notice && !inside) notice.close();
+  });
+}
+
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const span = (p, from, to) => clamp((p - from) / (to - from));
 const smooth = (x) => x * x * (3 - 2 * x);
