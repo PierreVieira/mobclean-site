@@ -294,6 +294,8 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
   .tools { gap: 0; }
   .data dl div { grid-template-columns: 1fr; }
   .foot nav { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .segments { max-width: 100%; }
+  .segments button { gap: 5px; padding: 0 clamp(5px, 2.6vw, 13px); }
   .wide, .wide-only { display: none; }
   .narrow-only { display: inline; }
   .term { font-size: 12px; line-height: 1.55; padding: 14px 12px 16px; }

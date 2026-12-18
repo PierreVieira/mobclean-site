@@ -119,6 +119,8 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     for (const path of ["/", "/pt-br/", "/es/", "/pt-br/privacy", "/es/terms"]) {
       await page.goto(path);
+      // Text as wide as on the systems with the widest default fonts.
+      await page.addStyleTag({ content: ":root { --text: Verdana, 'DejaVu Sans', sans-serif !important; }" });
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
     }
   });
