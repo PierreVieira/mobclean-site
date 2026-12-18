@@ -125,8 +125,11 @@ test.describe("story", () => {
     await expect(page.locator("html")).not.toHaveAttribute("data-motion", "on");
     const [term, app] = await Promise.all(["term", "app"].map((l) => page.locator(`[data-layer=${l}]`).boundingBox()));
     expect(app.y).toBeGreaterThan(term.y + term.height - 1);
-    await expect(page.locator("[data-cap=term]")).toBeHidden();
-    await expect(page.locator("[data-cap=app]")).toBeVisible();
+    // Each caption is under its own window.
+    const [termCaption, appCaption] = await Promise.all(["term", "app"].map((l) => page.locator(`[data-cap=${l}]`).boundingBox()));
+    expect(termCaption.y).toBeGreaterThan(term.y + term.height - 1);
+    expect(termCaption.y + termCaption.height).toBeLessThan(app.y);
+    expect(appCaption.y).toBeGreaterThan(app.y + app.height - 1);
   });
 });
 
