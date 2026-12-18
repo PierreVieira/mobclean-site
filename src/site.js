@@ -13,7 +13,10 @@ document.querySelectorAll("[data-lang]").forEach((link) => {
   const system = !stored("lang") && mobcleanLanguage(null) === current;
   if (lang === "system" ? system : !system && lang === current) link.setAttribute("aria-current", "true");
   else link.removeAttribute("aria-current");
-  link.addEventListener("click", () => store("lang", lang === "system" ? null : lang));
+  link.addEventListener("click", () => {
+    store("lang", lang === "system" ? null : lang);
+    window.track("language_change", { language: lang });
+  });
 });
 
 document.querySelectorAll("[data-theme-set]").forEach((button, _, buttons) => {
@@ -25,6 +28,7 @@ document.querySelectorAll("[data-theme-set]").forEach((button, _, buttons) => {
     const theme = button.dataset.themeSet;
     store("theme", theme === "system" ? null : theme);
     mobcleanTheme(theme);
+    window.track("theme_change", { theme });
     show();
     closeMenu(button.closest("[data-menu]"));
   });
@@ -74,6 +78,7 @@ if (notice && document.documentElement.dataset.device !== "mac") {
       event.preventDefault();
       notice.querySelector("[data-anyway]").href = link.href;
       notice.showModal();
+      window.track("notice_view");
     });
   });
   // The backdrop is the dialog's own, outside its box.

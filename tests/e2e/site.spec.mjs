@@ -31,6 +31,20 @@ test.describe("language", () => {
   });
 });
 
+test("an unknown address answers 404, in the language it is under", async ({ page }) => {
+  for (const [path, title] of [["/nope", "Page not found"], ["/pt-br/nope", "Página não encontrada"], ["/es/a/b", "Página no encontrada"]]) {
+    expect((await page.goto(path)).status(), path).toBe(404);
+    await expect(page.locator("h1")).toHaveText(title);
+  }
+});
+
+test("nothing but the site itself is asked for while analytics is off", async ({ page }) => {
+  const outside = [];
+  page.on("request", (request) => { if (!request.url().startsWith("http://localhost:8787/")) outside.push(request.url()); });
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(outside).toEqual([]);
+});
+
 test("the theme picked is kept, and System follows the system", async ({ page }) => {
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   await page.emulateMedia({ colorScheme: "light" });

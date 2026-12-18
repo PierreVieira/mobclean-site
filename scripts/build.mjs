@@ -34,12 +34,28 @@ function render(template, language, strings, blocks) {
   });
 }
 
+// Where a page is, in which other languages, and the card a shared link shows.
+function addresses(page, language, strings, { title, description }) {
+  const url = ORIGIN + language.path + page;
+  const meta = {
+    "og:type": "website", "og:site_name": "mobclean", "og:title": title, "og:description": description, "og:url": url,
+    "og:locale": { en: "en_US", "pt-BR": "pt_BR", es: "es_ES" }[language.code],
+    "og:image": `${ORIGIN}/social/${language.code}.png`, "og:image:width": 1200, "og:image:height": 630, "og:image:alt": escape(strings["social.alt"]),
+  };
+  return [
+    `<link rel="canonical" href="${url}">`,
+    ...[...LANGUAGES, { code: "x-default", path: "/" }].map((l) => `<link rel="alternate" hreflang="${l.code}" href="${ORIGIN}${l.path}${page}">`),
+    ...Object.entries(meta).map(([property, content]) => `<meta property="${property}" content="${content}">`),
+    '<meta name="twitter:card" content="summary_large_image">',
+  ].join("\n");
+}
+
 export function build() {
   const dist = join(root, "dist");
   // `wrangler dev` may be building at the same time.
   rmSync(dist, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   cpSync(join(root, "static"), dist, { recursive: true });
-  for (const file of ["site.css", "site.js", "demo.js"]) cpSync(join(root, "src", file), join(dist, file));
+  for (const file of ["site.css", "site.js", "demo.js", "analytics.js"]) cpSync(join(root, "src", file), join(dist, file));
   const boot = `<script>${read("src/boot.js").trim()}</script>`;
   const shapes = {};
 
@@ -49,16 +65,17 @@ export function build() {
     const brew = (cask) => render(read("src/parts/command.html").trimEnd().replaceAll("%cask%", cask), language, strings, {});
     // page: its address after the language's path; "" is the landing.
     const write = (page, template, blocks) => {
-      const links = [`<a href="/${page}" data-lang="system">${escape(strings["language.system"])}</a>`];
+      // The page not found has no address of its own: its language picker goes to the landing.
+      const at = page === "404" ? "" : page;
+      const links = [`<a href="/${at}" data-lang="system">${escape(strings["language.system"])}</a>`];
       for (const l of LANGUAGES) {
         const current = l.code === language.code ? ' aria-current="true"' : "";
-        links.push(`<a href="${l.path}${page}" hreflang="${l.code}" lang="${l.code}" data-lang="${l.code}"${current}>${l.name}</a>`);
+        links.push(`<a href="${l.path}${at}" hreflang="${l.code}" lang="${l.code}" data-lang="${l.code}"${current}>${l.name}</a>`);
       }
       const html = render(read(template), language, strings, {
         lang: language.code,
         name: language.name,
         home: language.path,
-        url: ORIGIN + language.path + page,
         repo: REPO,
         // What src/demo.js writes as the demo changes.
         "demo-strings": JSON.stringify(Object.fromEntries(Object.entries(strings).filter(([key]) => /^demo\.|^app\.gb$/.test(key)))).replaceAll("<", "\\u003c"),
@@ -66,14 +83,14 @@ export function build() {
         "brew-cli": brew("mobclean-cli"),
         boot,
         languages: links.join(""),
-        alternates: [...LANGUAGES, { code: "x-default", path: "/" }]
-          .map((l) => `<link rel="alternate" hreflang="${l.code}" href="${ORIGIN}${l.path}${page}">`).join("\n"),
+        addresses: page === "404" ? '<meta name="robots" content="noindex">' : addresses(page, language, strings, blocks),
         ...blocks,
       });
       mkdirSync(join(dist, language.path), { recursive: true });
       writeFileSync(join(dist, language.path, `${page || "index"}.html`), html);
     };
 
+    write("404", "src/404.html", { title: escape(`${strings["lost.title"]} · mobclean`), description: escape(strings["lost.body"]) });
     write("", "src/index.html", { title: escape(strings.title), description: escape(strings.description) });
     for (const page of ["privacy", "terms"]) {
       const file = `static/legal/${page}.${language.code}.md`;
@@ -90,6 +107,10 @@ export function build() {
       });
     }
   }
+
+  const urls = ["", "privacy", "terms"].flatMap((page) => LANGUAGES.map((l) => `  <url><loc>${ORIGIN}${l.path}${page}</loc></url>`));
+  writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
+  writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) build();

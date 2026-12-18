@@ -4,8 +4,8 @@
   <div class="hero-side">
     <p class="lead">{{hero.body}}</p>
     <div class="cta">
-      <a class="button" href="{{> repo}}/releases/latest" data-mac-only>{{> download}}{{hero.download}}</a>
-      <a class="button quiet" href="{{> repo}}">{{> github}}{{hero.source}}</a>
+      <a class="button" href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:app">{{> download}}{{hero.download}}</a>
+      <a class="button quiet" href="{{> repo}}" data-track="source_click">{{> github}}{{hero.source}}</a>
     </div>
     <div class="brew on-mac">
       <p>{{hero.brew}}</p>
@@ -166,7 +166,7 @@
         <li>{{install.appUpdates}}</li>
       </ul>
       {{> brew-app}}
-      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only>{{install.appDownload}}</a></p>
+      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:app">{{install.appDownload}}</a></p>
     </div>
     <div>
       <h3>{{install.cli}}</h3>
@@ -178,7 +178,7 @@
         <li>{{install.cliUpdates}}</li>
       </ul>
       {{> brew-cli}}
-      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only>{{install.cliDownload}}</a></p>
+      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:command">{{install.cliDownload}}</a></p>
     </div>
   </div>
   <p class="note">{{install.both}}</p>
@@ -219,8 +219,8 @@
     <p class="lead">{{source.body}}</p>
   </div>
   <div class="cta">
-    <a class="button" href="{{> repo}}">{{> github}}{{source.star}}</a>
-    <a class="button quiet" href="{{> repo}}/issues">{{source.issue}}</a>
+    <a class="button" href="{{> repo}}" data-track="source_click">{{> github}}{{source.star}}</a>
+    <a class="button quiet" href="{{> repo}}/issues" data-track="issue_click">{{source.issue}}</a>
   </div>
 </section>
 </main>
@@ -229,11 +229,11 @@
   <h2 id="notice-title">{{notice.title}}</h2>
   <p>{{notice.body}}</p>
   <div class="cta">
-    <button class="button" type="button" data-share>{{hero.share}}</button>
-    <button class="button quiet" type="button" data-copy="https://mobclean.app/" data-done="{{hero.copied}}"><span aria-live="polite">{{hero.copyLink}}</span></button>
+    <button class="button" type="button" data-share data-track="share_link:share">{{hero.share}}</button>
+    <button class="button quiet" type="button" data-copy="https://mobclean.app/" data-track="share_link:copy" data-done="{{hero.copied}}"><span aria-live="polite">{{hero.copyLink}}</span></button>
   </div>
   <form method="dialog">
-    <a href="{{> repo}}/releases/latest" data-anyway>{{notice.anyway}}</a>
+    <a href="{{> repo}}/releases/latest" data-anyway data-track="download_click:anyway">{{notice.anyway}}</a>
     <button type="submit">{{notice.close}}</button>
   </form>
 </dialog>

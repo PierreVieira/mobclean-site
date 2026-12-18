@@ -12,6 +12,9 @@ npm install
 npm run dev   # http://localhost:8787
 ```
 
+More: [deploying and launch day](docs/deploy.md), [analytics and its events](docs/analytics.md),
+[legal texts](docs/legal.md). `npm run social` draws the images of shared links again.
+
 ## Checks
 
 CI runs these on every pull request:
