@@ -11,6 +11,8 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
+    // Only in CI: Playwright's Firefox doesn't start on every Mac.
+    ...(process.env.CI ? [{ name: "firefox", use: { ...devices["Desktop Firefox"] } }] : []),
   ],
   webServer: { command: "npm run dev", url: "http://localhost:8787", reuseExistingServer: !process.env.CI },
 });

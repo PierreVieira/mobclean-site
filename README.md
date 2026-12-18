@@ -23,7 +23,7 @@ CI runs these on every pull request:
 ```bash
 npm test            # builds; translations complete, links lead somewhere, legal texts match across languages
 npm run test:html   # HTML validity
-npm run test:e2e    # Chromium and WebKit: pickers, copy, download notice, story, accessibility, narrow screens
+npm run test:e2e    # Chromium and WebKit, and Firefox in CI: pickers, copy, download notice, story, accessibility, narrow screens
 ```
 
 The last one needs `npx playwright install chromium webkit` once, and uses a `npm run dev` that is already running.
