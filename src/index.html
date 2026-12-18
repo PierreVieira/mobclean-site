@@ -4,14 +4,14 @@
   <div class="hero-side">
     <p class="lead">{{hero.body}}</p>
     <div class="cta">
-      <a class="button" href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:app">{{> download}}{{hero.download}}</a>
+      {{#released}}<a class="button" href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:app">{{> download}}{{hero.download}}</a>{{/released}}{{#soon}}<span class="badge">{{soon.badge}}</span>{{/soon}}
       <a class="button quiet" href="{{> repo}}" data-track="source_click">{{> github}}{{hero.source}}</a>
     </div>
-    <div class="brew on-mac">
+    {{#released}}<div class="brew on-mac">
       <p>{{hero.brew}}</p>
       {{> brew-app}}
-    </div>
-    <p class="note on-mac">{{hero.needs}} <a href="#install">{{hero.justCli}}</a></p>
+    </div>{{/released}}
+    <p class="note on-mac">{{hero.needs}}{{#released}} <a href="#install">{{hero.justCli}}</a>{{/released}}</p>
     <p class="note on-other">{{hero.phone}}</p>
   </div>
 </section>
@@ -165,8 +165,9 @@
         <li>{{install.appNeeds}}</li>
         <li>{{install.appUpdates}}</li>
       </ul>
-      {{> brew-app}}
-      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:app">{{install.appDownload}}</a></p>
+      {{#released}}{{> brew-app}}
+      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:app">{{install.appDownload}}</a></p>{{/released}}{{#soon}}{{> soon}}
+      {{/soon}}
     </div>
     <div>
       <h3>{{install.cli}}</h3>
@@ -177,8 +178,9 @@
         <li>{{install.cliNeeds}}</li>
         <li>{{install.cliUpdates}}</li>
       </ul>
-      {{> brew-cli}}
-      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:command">{{install.cliDownload}}</a><br><a href="{{> home}}cli">{{install.cliDocs}}</a></p>
+      {{#released}}{{> brew-cli}}
+      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:command">{{install.cliDownload}}</a></p>{{/released}}{{#soon}}{{> soon}}{{/soon}}
+      <p class="or"><a href="{{> home}}cli">{{install.cliDocs}}</a></p>
     </div>
   </div>
   <p class="note">{{install.both}}</p>
@@ -225,7 +227,7 @@
 </section>
 </main>
 
-<dialog class="notice" data-notice aria-labelledby="notice-title">
+{{#released}}<dialog class="notice" data-notice aria-labelledby="notice-title">
   <h2 id="notice-title">{{notice.title}}</h2>
   <p>{{notice.body}}</p>
   <div class="cta">
@@ -236,5 +238,5 @@
     <a href="{{> repo}}/releases/latest" data-anyway data-track="download_click:anyway">{{notice.anyway}}</a>
     <button type="submit">{{notice.close}}</button>
   </form>
-</dialog>
+</dialog>{{/released}}
 {{> foot}}

@@ -13,8 +13,8 @@
   <p class="lead">{{cli.lead}}</p>
 
   <h2 id="install">{{cli.install}}</h2>
-  <p>{{cli.installBody}}</p>
-  {{> brew-cli}}
+  {{#released}}<p>{{cli.installBody}}</p>
+  {{> brew-cli}}{{/released}}{{#soon}}{{> soon}}{{/soon}}
   <p>{{cli.needs}}</p>
 
   <h2 id="start">{{cli.start}}</h2>
