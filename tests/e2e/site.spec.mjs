@@ -147,6 +147,72 @@ test.describe("download", () => {
   });
 });
 
+test.describe("header", () => {
+  test("stays on screen, and its links reach their sections clear of it", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    const header = page.locator("[data-top]");
+    for (const id of ["decide", "install", "faq"]) {
+      await header.locator(`.links a[href$="#${id}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`#${id}$`));
+      const bar = await header.boundingBox();
+      const title = await page.locator(`#${id} h2`).boundingBox();
+      expect(bar.y, id).toBe(0);
+      expect(title.y, id).toBeGreaterThan(bar.y + bar.height);
+      expect(title.y, id).toBeLessThan(400);
+    }
+    await header.locator('.links a[href$="cli"]').click();
+    await page.locator('.toc a[href="#flags"]').click();
+    expect((await page.locator("#flags").boundingBox()).y).toBeGreaterThan((await header.boundingBox()).height);
+  });
+
+  for (const [width, height] of [[1280, 640], [1280, 800], [1440, 1000], [375, 667], [375, 812]]) {
+    test(`leaves the story's window and caption in sight at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      for (const path of ["/", "/pt-br/", "/es/"]) {
+        await page.goto(path);
+        await page.evaluate(() => { const s = document.querySelector("[data-story]"); scrollTo(0, s.offsetTop + s.offsetHeight - innerHeight); });
+        const [bar, window, caption] = await Promise.all(["[data-top]", "[data-window]", '[data-cap="app"]'].map((s) => page.locator(s).boundingBox()));
+        expect(window.y, path).toBeGreaterThanOrEqual(bar.y + bar.height);
+        expect(caption.y + caption.height, path).toBeLessThanOrEqual(height);
+      }
+    });
+  }
+
+  test("fits its width, whatever it holds", async ({ page }) => {
+    for (const width of [320, 360, 375, 640, 1024, 1141, 1280]) {
+      await page.setViewportSize({ width, height: 700 });
+      for (const path of ["/", "/pt-br/", "/es/cli"]) {
+        await page.goto(path);
+        await page.evaluate(() => scrollTo(0, 1200));
+        // The page clips what overflows it, so a scroll width wouldn't tell.
+        const right = await page.evaluate(() => Math.max(...[...document.querySelectorAll(".top a, .top summary")].filter((e) => e.checkVisibility()).map((e) => e.getBoundingClientRect().right)));
+        expect(right, `${path} at ${width}`).toBeLessThanOrEqual(width);
+      }
+    }
+  });
+
+  test("leaves the link to skip it in sight", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".skip").focus();
+    expect(await page.evaluate(() => {
+      const box = document.querySelector(".skip").getBoundingClientRect();
+      return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2).className;
+    })).toBe("skip");
+  });
+
+  test("offers the download once the hero's is out of sight", async ({ page }) => {
+    test.skip(!RELEASED);
+    await page.goto("/");
+    const get = page.locator(".top .get");
+    await expect(get).toBeHidden();
+    await page.evaluate(() => scrollTo(0, 900));
+    await expect(get).toBeVisible();
+    await page.goto("/cli");
+    await expect(get).toBeVisible();
+  });
+});
+
 test.describe("story", () => {
   test("scrolling turns the terminal into the app", async ({ page }) => {
     await page.goto("/");

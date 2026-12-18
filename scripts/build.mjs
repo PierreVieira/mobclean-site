@@ -82,6 +82,7 @@ export function build() {
         lang: language.code,
         name: language.name,
         home: language.path,
+        "cli-current": page === "cli" ? ' aria-current="page"' : "",
         repo: REPO,
         // What src/demo.js writes as the demo changes.
         "demo-strings": JSON.stringify(Object.fromEntries(Object.entries(strings).filter(([key]) => /^demo\.|^app\.gb$/.test(key)))).replaceAll("<", "\\u003c"),

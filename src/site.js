@@ -70,6 +70,17 @@ document.querySelectorAll("[data-share]").forEach((button) => {
   });
 });
 
+// The header gets its line once the page moves, and its download once the hero's is out of sight.
+const bar = document.querySelector("[data-top]");
+const heroButtons = document.querySelector(".hero .cta");
+const header = () => {
+  bar.toggleAttribute("data-scrolled", scrollY > 8);
+  bar.toggleAttribute("data-past", !heroButtons || heroButtons.getBoundingClientRect().bottom < bar.offsetHeight);
+};
+addEventListener("scroll", header, { passive: true });
+addEventListener("resize", header);
+header();
+
 // Outside macOS a download opens a notice instead, which offers the link to send to a Mac.
 const notice = document.querySelector("[data-notice]");
 if (notice && document.documentElement.dataset.device !== "mac") {
