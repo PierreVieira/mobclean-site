@@ -45,8 +45,8 @@ On the day, in this order:
    texts, and install both casks once from the tap to see that they work.
 2. Change the `false` of `RELEASED` to `true`, run `npm run readme-hero`, and merge: CI then runs the download and copy
    checks it skips until that day.
-3. Wait for the deploy, then check on mobclean.app: the three languages, a download, both brew commands, `/legal/privacy.en.md`, an
-   unknown address, and the card of a shared link.
+3. Wait for the deploy, then check on mobclean.app: the three languages, a download, both brew commands,
+   `/legal/privacy.en.md`, an unknown address, and the card of a shared link.
 
 Still to do, at any time: a contact address in the legal texts, the repository's website set to `https://mobclean.app`,
 and Google Search Console with `https://mobclean.app/sitemap.xml`.
