@@ -199,6 +199,15 @@ h1 { font: 800 clamp(2.4rem, 4.9vw, 3.95rem)/1.04 var(--display); letter-spacing
 
 .caption { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; }
 .caption p { font: 600 1.125rem/1.4 var(--display); }
+/* With no animation each window has its own caption under it. */
+html:not([data-motion="on"]) {
+  .stage { display: flex; flex-direction: column; }
+  .window, .caption { display: contents; }
+  .caption p { margin-top: 18px; }
+  .app { order: 1; }
+  [data-cap="app"], .tag { order: 2; }
+  .tag { margin-top: 6px; }
+}
 .tag { font-size: .8125rem; color: var(--ink-2); }
 
 .pill { display: inline-block; min-width: 92px; padding: 4px 10px; border-radius: 9px; font: 700 .75rem/1.5 var(--text); text-align: center; }
