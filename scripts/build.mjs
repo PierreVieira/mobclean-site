@@ -92,6 +92,7 @@ export function build() {
 
     write("404", "src/404.html", { title: escape(`${strings["lost.title"]} · mobclean`), description: escape(strings["lost.body"]) });
     write("", "src/index.html", { title: escape(strings.title), description: escape(strings.description) });
+    write("cli", "src/cli.html", { title: escape(`${strings["cli.title"]} · mobclean`), description: escape(strings["cli.meta"]) });
     for (const page of ["privacy", "terms"]) {
       const file = `static/legal/${page}.${language.code}.md`;
       const text = legal(read(file), { file, home: language.path, escape });
@@ -108,7 +109,7 @@ export function build() {
     }
   }
 
-  const urls = ["", "privacy", "terms"].flatMap((page) => LANGUAGES.map((l) => `  <url><loc>${ORIGIN}${l.path}${page}</loc></url>`));
+  const urls = ["", "cli", "privacy", "terms"].flatMap((page) => LANGUAGES.map((l) => `  <url><loc>${ORIGIN}${l.path}${page}</loc></url>`));
   writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
   writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 }

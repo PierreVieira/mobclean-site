@@ -314,6 +314,23 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 .lost { min-height: 50vh; }
 .legal.lost .button { margin-top: 12px; color: var(--accent-ink); }
 
+/* The command line */
+.docs { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 72px; max-width: 1080px; margin: 0 auto; padding: clamp(24px, 6vh, 64px) var(--gutter) 96px; }
+.docs .toc { position: sticky; top: 24px; align-self: start; display: grid; }
+.toc a { display: flex; align-items: center; min-height: 40px; color: var(--ink-2); font-size: .9375rem; text-decoration: none; }
+.toc a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.docs h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+.docs h2 { margin-top: 60px; font-size: 1.75rem; scroll-margin-top: 20px; }
+.docs h3 { margin-top: 32px; font-size: 1.1875rem; }
+.docs p { max-width: 66ch; margin-top: 12px; color: var(--ink-2); }
+.docs p a { color: var(--link); text-underline-offset: 3px; }
+.docs .command { max-width: 520px; margin-top: 18px; }
+.ref { margin-top: 18px; border-top: 1px solid var(--line); }
+.ref div { display: grid; grid-template-columns: minmax(0, 17em) minmax(0, 1fr); gap: 4px 28px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.ref.short div { grid-template-columns: 7em minmax(0, 1fr); }
+.ref code { font: 600 .875rem/1.6 var(--mono); overflow-wrap: break-word; }
+.ref dd { color: var(--ink-2); }
+
 /* The story, scrubbed by the scroll: site.js sets every transform. */
 [data-motion="on"] {
   .story { height: calc(100svh + 1700px); padding-block: 0; margin-top: calc(-1 * var(--air) + 44px); --win: min(600px, 100svh - 130px); --air: calc((100svh - var(--win) - 52px) / 2); }
@@ -351,12 +368,14 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 @media (max-width: 820px) {
   .hero, .source, .ways, .data, .decide, .safe, .faq { grid-template-columns: minmax(0, 1fr); }
   .source .cta, .foot nav { justify-content: flex-start; }
+  .docs { grid-template-columns: minmax(0, 1fr); }
+  .docs .toc { display: none; }
   .side { display: none; }
 }
 @media (max-width: 640px) {
   .top .tool span { display: none; }
   .tools { gap: 0; }
-  .data dl div { grid-template-columns: 1fr; }
+  .data dl div, .ref div { grid-template-columns: 1fr; }
   .decide li { grid-template-columns: 1fr; gap: 10px; }
   .cleans table, .cleans tbody, .cleans tr, .cleans tbody th, .cleans td { display: block; width: auto; }
   .cleans thead { display: none; }
