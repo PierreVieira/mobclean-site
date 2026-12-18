@@ -34,7 +34,7 @@ GitHub handles those requests under its own privacy statement, and each git host
 
 ## This website {#site}
 
-- **Visits:** we use Google Analytics (Firebase) to count visits and clicks, such as a download or a copied command. It runs with consent denied: it saves no cookies and doesn't recognize you when you come back. Google receives the page, the browser, the kind of device and the approximate country. We don't use it for advertising.
+- **Visits:** we use Google Analytics (Firebase) to count visits and clicks, such as a download or a copied command. It runs with consent denied: it saves no cookies and doesn't recognize you when you come back. Google receives the page, the browser, the kind of device and the approximate country. Cloudflare, which hosts the site, also measures visits and how fast the pages load, with a script of its own and no cookies. We use none of this for advertising.
 - **Your choices:** the language and the theme you pick are saved in your browser only.
 - **Connection data:** Cloudflare, which hosts the site, processes data such as the IP address to deliver the pages and protect them from attacks.
 

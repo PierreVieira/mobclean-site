@@ -5,9 +5,13 @@ account of its own, `mobclean`. The measurement id is in `src/analytics.js` (pub
 counted: on any other host, such as `npm run dev`, no script is loaded and nothing is sent.
 
 Consent is denied from the start (`consent`, `default`) and never asked for, so there are no cookies, no id kept in the
-browser and no banner. **The price is less complete reports**: Google receives pings with no id, so it can't tell new
-visitors from returning ones or join the pages of one visit, and users and sessions are missing or estimated. Counts of
+browser and no banner. **The price is less complete reports**: each ping carries a random id that isn't kept, so
+Google can't tell new visitors from returning ones or join the pages of one visit, and users and sessions are missing or estimated. Counts of
 events, pages, countries and devices are what to read.
+
+Cloudflare adds a script of its own to the pages as it serves them, Web Analytics: free, with no cookies, and not in this
+repository. To see its numbers, add mobclean.app under Web Analytics in the Cloudflare dashboard; *Disable* there is also
+how to stop it.
 
 The privacy policy (`static/legal/privacy.*.md`, `#site`) describes exactly this. Change both together.
 

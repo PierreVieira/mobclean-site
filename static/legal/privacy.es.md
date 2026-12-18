@@ -34,7 +34,7 @@ GitHub trata esas solicitudes según su propia política, y cada servidor de git
 
 ## Este sitio {#site}
 
-- **Visitas:** usamos Google Analytics (Firebase) para contar visitas y clics, como una descarga o un comando copiado. Funciona con el consentimiento denegado: no guarda cookies y no te reconoce cuando vuelves. Google recibe la página, el navegador, el tipo de dispositivo y el país aproximado. No lo usamos para publicidad.
+- **Visitas:** usamos Google Analytics (Firebase) para contar visitas y clics, como una descarga o un comando copiado. Funciona con el consentimiento denegado: no guarda cookies y no te reconoce cuando vuelves. Google recibe la página, el navegador, el tipo de dispositivo y el país aproximado. Cloudflare, que aloja el sitio, también mide las visitas y la velocidad de las páginas, con un script propio y sin cookies. No usamos nada de esto para publicidad.
 - **Tus elecciones:** el idioma y el tema que eliges se guardan solo en tu navegador.
 - **Datos de conexión:** Cloudflare, que aloja el sitio, trata datos como la dirección IP para entregar las páginas y protegerlas de ataques.
 
