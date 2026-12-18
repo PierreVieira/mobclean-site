@@ -9,7 +9,8 @@
     "test:html": "html-validate 'dist/**/*.html'",
     "test:e2e": "playwright test",
     "social": "node scripts/social.mjs",
-    "readme-hero": "node scripts/readme-hero/generate.mjs"
+    "readme-hero": "node scripts/readme-hero/generate.mjs",
+    "deploy": "wrangler deploy --profile mobclean"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
