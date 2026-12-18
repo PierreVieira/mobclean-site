@@ -48,5 +48,4 @@ On the day, in this order:
 3. Wait for the deploy, then check on mobclean.app: the three languages, a download, both brew commands,
    `/legal/privacy.en.md`, an unknown address, and the card of a shared link.
 
-Still to do, at any time: a contact address in the legal texts, the repository's website set to `https://mobclean.app`,
-and Google Search Console with `https://mobclean.app/sitemap.xml`.
+Still to do, at any time: the repository's website set to `https://mobclean.app`, and Google Search Console with `https://mobclean.app/sitemap.xml`.
