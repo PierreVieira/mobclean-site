@@ -1,17 +1,20 @@
 # Analytics
 
-The site counts visits with Google Analytics, in a Firebase project of its own, `mobclean-site`, with an Analytics
-account of its own, `mobclean`. The measurement id is in `src/analytics.js` (public by design). Only mobclean.app is
-counted: on any other host, such as `npm run dev`, no script is loaded and nothing is sent.
+Two things count visits. Neither uses cookies.
+
+**Google Analytics**, in a Firebase project of its own, `mobclean-site`, with an Analytics account of its own,
+`mobclean`. The measurement id is in `src/analytics.js` (public by design). Only mobclean.app is counted: on any other
+host, such as `npm run dev`, the tag isn't loaded and nothing is sent.
 
 Consent is denied from the start (`consent`, `default`) and never asked for, so there are no cookies, no id kept in the
-browser and no banner. **The price is less complete reports**: each ping carries a random id that isn't kept, so
-Google can't tell new visitors from returning ones or join the pages of one visit, and users and sessions are missing or estimated. Counts of
-events, pages, countries and devices are what to read.
+browser and no banner. **The price is less complete reports**: each ping carries a random id that isn't kept, so Google
+can't tell new visitors from returning ones or join the pages of one visit, and users and sessions are missing or
+estimated. Counts of events, pages, countries and devices are what to read.
 
-Cloudflare adds a script of its own to the pages as it serves them, Web Analytics: free, with no cookies, and not in this
-repository. To see its numbers, add mobclean.app under Web Analytics in the Cloudflare dashboard; *Disable* there is also
-how to stop it.
+**Cloudflare Web Analytics**, free: Cloudflare adds its script to the pages as it serves them, so it isn't in this
+repository. On 2026-12-18 it did so although the zone's `rum` setting read `off` and mobclean.app wasn't in the account's
+list of sites, so its numbers aren't shown anywhere. To see them, add the site under Web Analytics in the Cloudflare
+dashboard; its *Manage site* then has the option to disable it.
 
 The privacy policy (`static/legal/privacy.*.md`, `#site`) describes exactly this. Change both together.
 
