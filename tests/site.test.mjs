@@ -41,6 +41,10 @@ for (const { page, path, language } of pages) {
     assert.doesNotMatch(html, /\{\{|undefined|\[object/);
 
     for (const [, address] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (address.startsWith("mailto:")) {
+        assert.equal(address, "mailto:quare.software@gmail.com");
+        continue;
+      }
       if (address.startsWith("https://")) {
         assert.match(address, /^https:\/\/(mobclean\.app\/|github\.com\/PierreVieira\/mobclean(\/|$))/);
         continue;
