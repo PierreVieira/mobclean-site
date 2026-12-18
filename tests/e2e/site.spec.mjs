@@ -1,0 +1,139 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+// The browsers here run on any system: the page decides by navigator.platform.
+const platform = (page, name, touch = 0) => page.addInitScript(([name, touch]) => {
+  Object.defineProperty(navigator, "platform", { get: () => name });
+  Object.defineProperty(navigator, "maxTouchPoints", { get: () => touch });
+}, [name, touch]);
+
+test.describe("language", () => {
+  test("a first visit opens in the browser's language, on any page", async ({ browser }) => {
+    const context = await browser.newContext({ locale: "pt-BR" });
+    const page = await context.newPage();
+    await page.goto("/privacy#site");
+    await expect(page).toHaveURL(/\/pt-br\/privacy#site$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+    await context.close();
+  });
+
+  test("the language picked is kept, until System is picked", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".top .menu").first().locator("summary").click();
+    await page.locator(".top [data-lang=es]").click();
+    await expect(page).toHaveURL(/\/es\/$/);
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/es\/$/);
+    await page.locator(".top .menu").first().locator("summary").click();
+    await page.locator(".top [data-lang=system]").click();
+    await expect(page).toHaveURL(/8787\/$/);
+    await expect(page.locator(".top [data-lang=system]")).toHaveAttribute("aria-current", "true");
+  });
+});
+
+test("the theme picked is kept, and System follows the system", async ({ page }) => {
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const light = await background();
+  await page.locator(".foot [data-theme-set=dark]").click();
+  const dark = await background();
+  expect(dark).not.toBe(light);
+  await page.reload();
+  expect(await background()).toBe(dark);
+  await page.locator(".foot [data-theme-set=system]").click();
+  expect(await background()).toBe(light);
+});
+
+test("a menu closes with Escape and gives the focus back", async ({ page }) => {
+  await page.goto("/");
+  const menu = page.locator(".top .themes");
+  await menu.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(menu).toHaveAttribute("open", "");
+  await menu.locator("button").first().focus();
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toHaveAttribute("open", "");
+  await expect(menu.locator("summary")).toBeFocused();
+});
+
+test("the copy buttons copy their own command", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text) => { window.copied = text; } } });
+  });
+  await page.goto("/");
+  const buttons = page.locator(".ways .command button");
+  for (const [index, cask] of ["mobclean", "mobclean-cli"].entries()) {
+    await buttons.nth(index).click();
+    await expect(buttons.nth(index)).toContainText("Copied");
+    expect(await page.evaluate(() => window.copied)).toBe(`brew install --cask pierrevieira/tap/${cask}`);
+  }
+});
+
+test.describe("download", () => {
+  for (const [name, touch] of [["Win32", 0], ["Linux x86_64", 0], ["iPhone", 5], ["MacIntel", 5]]) {
+    test(`${name} with ${touch} touch points gets a notice`, async ({ page }) => {
+      await platform(page, name, touch);
+      await page.goto("/");
+      await page.locator(".hero [data-mac-only]").click();
+      const notice = page.getByRole("dialog");
+      await expect(notice).toBeVisible();
+      await expect(notice.locator("[data-anyway]")).toHaveAttribute("href", /releases\/latest$/);
+      await page.keyboard.press("Escape");
+      await expect(notice).toBeHidden();
+    });
+  }
+
+  test("a Mac goes straight to it", async ({ page }) => {
+    await platform(page, "MacIntel");
+    await page.route("https://github.com/**", (route) => route.fulfill({ body: "release" }));
+    await page.goto("/");
+    await page.locator(".hero [data-mac-only]").click();
+    await expect(page).toHaveURL(/releases\/latest$/);
+  });
+});
+
+test.describe("story", () => {
+  test("scrolling turns the terminal into the app", async ({ page }) => {
+    await page.goto("/");
+    const app = page.locator("[data-layer=app]");
+    expect(await app.evaluate((el) => getComputedStyle(el).clipPath)).toContain("circle(0px");
+    await page.evaluate(() => {
+      const story = document.querySelector("[data-story]");
+      scrollTo(0, story.offsetTop + story.offsetHeight - innerHeight);
+    });
+    await expect.poll(() => app.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
+  });
+
+  test("with reduced motion both windows just show", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.locator("html")).not.toHaveAttribute("data-motion", "on");
+    const [term, app] = await Promise.all(["term", "app"].map((l) => page.locator(`[data-layer=${l}]`).boundingBox()));
+    expect(app.y).toBeGreaterThan(term.y + term.height - 1);
+  });
+});
+
+for (const width of [320, 375, 768, 1024, 1440]) {
+  test(`no sideways scroll at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ["/", "/pt-br/", "/es/", "/pt-br/privacy", "/es/terms"]) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+for (const colorScheme of ["light", "dark"]) {
+  for (const path of ["/", "/pt-br/", "/es/privacy"]) {
+    test(`${path} has no accessibility violations in ${colorScheme}`, async ({ page }) => {
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto(path);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+      expect(errors).toEqual([]);
+    });
+  }
+}

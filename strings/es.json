@@ -15,7 +15,6 @@
   "story.term": "Empieza con un comando.",
   "story.app": "El mismo análisis, en una ventana. Cada línea dice por qué se puede ir.",
   "story.termLabel": "Ejemplo de un análisis de mobclean en la Terminal",
-  "story.appLabel": "El mismo ejemplo en la app mobclean",
   "example": "Datos de ejemplo",
   "app.agentTasks": "Tareas de agentes",
   "app.worktrees": "Worktrees de git",

@@ -15,7 +15,6 @@
   "story.term": "It starts as one command.",
   "story.app": "The same scan, in a window. Every line says why it can go.",
   "story.termLabel": "Example of a mobclean scan in Terminal",
-  "story.appLabel": "The same example in the mobclean app",
   "example": "Example data",
   "app.agentTasks": "Agent tasks",
   "app.worktrees": "Git worktrees",

@@ -246,9 +246,9 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 .legal a { color: var(--link); text-underline-offset: 3px; }
 .legal code { padding: .1em .35em; border-radius: 6px; background: var(--quiet); font: .875em var(--mono); }
 .legal .updated { color: var(--ink-2); font-size: .9375rem; }
-.legal aside { margin-top: 28px; padding: 20px 24px; border-radius: 18px; background: var(--quiet); }
-.legal aside p:first-child { margin: 0; font: 700 1.0625rem var(--display); }
-.legal aside > * { margin-top: 10px; }
+.legal .callout { margin-top: 28px; padding: 20px 24px; border-radius: 18px; background: var(--quiet); }
+.legal .callout p:first-child { margin: 0; font: 700 1.0625rem var(--display); }
+.legal .callout > * { margin-top: 10px; }
 
 /* The story, scrubbed by the scroll: site.js sets every transform. */
 [data-motion="on"] {

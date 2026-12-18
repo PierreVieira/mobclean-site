@@ -38,7 +38,7 @@ export function legal(source, { file, home, escape }) {
       const rest = inner.slice(2);
       if (!title || inner[1] !== "" || !rest.length || (rest.length > 1 && !isList(rest))) fail("a callout is a **title**, an empty line, then a paragraph or a list");
       shape.push(`callout ${rest.length}`);
-      return `<aside><p>${inline(title[1])}</p>${isList(rest) ? list(rest) : `<p>${inline(rest[0])}</p>`}</aside>`;
+      return `<div class="callout"><p>${inline(title[1])}</p>${isList(rest) ? list(rest) : `<p>${inline(rest[0])}</p>`}</div>`;
     }
     if (lines.length > 1 || /^(#|>|\||\d+\.|\s|<|!)/.test(block)) fail(`can't read "${lines[0]}"`);
     shape.push("paragraph");
