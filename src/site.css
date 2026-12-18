@@ -311,6 +311,9 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 .legal .callout p:first-child { margin: 0; font: 700 1.0625rem var(--display); }
 .legal .callout > * { margin-top: 10px; }
 
+.lost { min-height: 50vh; }
+.legal.lost .button { margin-top: 12px; color: var(--accent-ink); }
+
 /* The story, scrubbed by the scroll: site.js sets every transform. */
 [data-motion="on"] {
   .story { height: calc(100svh + 1700px); padding-block: 0; margin-top: calc(-1 * var(--air) + 44px); --win: min(600px, 100svh - 130px); --air: calc((100svh - var(--win) - 52px) / 2); }

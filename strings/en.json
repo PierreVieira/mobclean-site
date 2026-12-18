@@ -185,5 +185,9 @@
   "faq.6q": "Why isn't it on the Mac App Store?",
   "faq.6a": "The App Store's sandbox would keep mobclean from seeing which processes use a worktree and from using your GitHub CLI. Those are the checks that make it safe. The app is signed and notarized by Apple instead.",
   "faq.7q": "How do I uninstall it?",
-  "faq.7a": "With Homebrew, run brew uninstall mobclean (or mobclean-cli). Otherwise, move the app to the Trash. Its history is in ~/Library/Application Support/mobclean, which you can delete too."
+  "faq.7a": "With Homebrew, run brew uninstall mobclean (or mobclean-cli). Otherwise, move the app to the Trash. Its history is in ~/Library/Application Support/mobclean, which you can delete too.",
+  "lost.title": "Page not found",
+  "lost.body": "This address leads nowhere. It may have moved, or have a typo.",
+  "lost.home": "Go to the home page",
+  "social.alt": "The mobclean app and a terminal, side by side"
 }

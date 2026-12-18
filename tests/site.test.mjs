@@ -22,7 +22,7 @@ test("every language has the same strings, none empty", () => {
 });
 
 test("every string is used", () => {
-  const sources = ["src/index.html", "src/legal.html", "scripts/build.mjs", "src/demo.js", ...readdirSync("src/parts").map((f) => `src/parts/${f}`)].map(read).join("\n");
+  const sources = ["src/index.html", "src/legal.html", "src/404.html", "scripts/build.mjs", "src/demo.js", ...readdirSync("src/parts").map((f) => `src/parts/${f}`)].map(read).join("\n");
   for (const key of Object.keys(strings.en)) {
     const used = sources.includes(`{{${key}}}`) || sources.includes(`"${key}"`) || ["title", "description"].includes(key) || key.startsWith("legal.")
       || key.startsWith("demo.kicker")
@@ -53,6 +53,26 @@ for (const { page, path, language } of pages) {
     }
   });
 }
+
+test("a shared link has its image, and the sitemap every page", () => {
+  const sitemap = read("dist/sitemap.xml");
+  for (const { path, language } of pages) {
+    assert.ok(read(fileOf(path)).includes(`content="${ORIGIN}/social/${language.code}.png"`), path);
+    assert.ok(sitemap.includes(`<loc>${ORIGIN}${path}</loc>`), path);
+  }
+  for (const { code } of LANGUAGES) {
+    const png = readFileSync(`dist/social/${code}.png`);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], code);
+  }
+});
+
+test("every event is in docs/analytics.md", () => {
+  const sources = ["src/index.html", "src/site.js", "src/demo.js", "src/analytics.js", ...readdirSync("src/parts").map((f) => `src/parts/${f}`)].map(read).join("\n");
+  const events = new Set([...sources.matchAll(/data-track="([a-z_]+)|track\("([a-z_]+)"/g)].map((m) => m[1] ?? m[2]));
+  assert.ok(events.size > 5);
+  const docs = read("docs/analytics.md");
+  for (const event of events) assert.ok(docs.includes(`| \`${event}\` |`), event);
+});
 
 test("a legal text takes only what docs/legal.md lists", () => {
   const front = "---\ntitle: T\nupdated: 2026-01-02\n---\n\n";

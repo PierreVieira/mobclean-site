@@ -8,12 +8,13 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#dcebf3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#07131b" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="{{> url}}">
-{{> alternates}}
+{{> addresses}}
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/sn-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
 {{> boot}}
 <link rel="stylesheet" href="/site.css">
+<script src="/analytics.js" defer></script>
 <script src="/demo.js" defer></script>
 <script src="/site.js" defer></script>
 </head>
@@ -23,7 +24,7 @@
 <header class="top">
   <a class="brand" href="{{> home}}"><img src="/icon.svg" width="32" height="32" alt="">mobclean</a>
   <nav class="tools" aria-label="{{nav.tools}}">
-    <a class="tool" href="{{> repo}}" aria-label="{{nav.source}}">{{> github}}<span>GitHub</span></a>
+    <a class="tool" href="{{> repo}}" data-track="source_click" aria-label="{{nav.source}}">{{> github}}<span>GitHub</span></a>
     {{> language-menu}}
     <details class="menu themes" data-menu>
       <summary class="tool" aria-label="{{theme.label}}">{{> sun}}{{> moon}}{{> screen}}</summary>

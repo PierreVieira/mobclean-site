@@ -100,6 +100,7 @@ function startDemo(app) {
 
   async function remove(rows) {
     const mine = ++run;
+    window.track("demo_clean", { items: rows.length });
     const animate = document.documentElement.dataset.motion === "on";
     busy = true;
     render();
