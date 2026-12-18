@@ -1,5 +1,5 @@
 // Google Analytics of the site's own Firebase project, mobclean-site. Only mobclean.app is counted: anywhere else, such as
-// `npm run dev` and the tests, nothing is loaded or sent.
+// `npm run dev`, nothing is loaded or sent. One browser test poses as mobclean.app, with every outside request blocked.
 // docs/analytics.md lists every event.
 (() => {
   const MEASUREMENT_ID = "G-5Q7NJ3X4MS";
