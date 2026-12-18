@@ -11,6 +11,9 @@ const read = (path) => readFileSync(join(root, path), "utf8");
 
 export const ORIGIN = "https://mobclean.app";
 export const REPO = "https://github.com/PierreVieira/mobclean";
+// False until mobclean 1.0.0 is out: the pages then say it is coming, instead of offering a download and commands that
+// don't work yet. RELEASED=true in the environment shows how they look after it.
+export const RELEASED = process.env.RELEASED === "true";
 export const LANGUAGES = [
   { code: "en", path: "/", name: "English" },
   { code: "pt-BR", path: "/pt-br/", name: "Português (Brasil)" },
@@ -20,10 +23,12 @@ export const LANGUAGES = [
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const escape = (text) => text.replace(/[&<>"]/g, (c) => ESCAPES[c]);
 
-// {{key}} is a string of the page's language, escaped; {{gb 2.1}} a size with its decimal separator; {{> name}} a block
+// {{key}} is a string of the page's language, escaped; {{gb 2.1}} a size with its decimal separator;
+// {{#released}}…{{/released}} and {{#soon}}…{{/soon}} stay or go by RELEASED; {{> name}} a block
 // built here, or the template src/parts/<name>.html. An unknown key stops the build.
 function render(template, language, strings, blocks) {
-  return template.replace(/\{\{(>?)\s*([\w.-]+)(?:\s+([\w.]+))?\s*\}\}/g, (_, block, key, value) => {
+  const kept = template.replace(/\{\{#(released|soon)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, when, text) => ((when === "released") === RELEASED ? text : ""));
+  return kept.replace(/\{\{(>?)\s*([\w.-]+)(?:\s+([\w.]+))?\s*\}\}/g, (_, block, key, value) => {
     if (block) return blocks[key] ?? render(read(`src/parts/${key}.html`).trimEnd(), language, strings, blocks);
     if (key === "gb") {
       const size = Number(value).toLocaleString(language.code, { minimumFractionDigits: 1 });

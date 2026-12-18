@@ -14,7 +14,7 @@
 
   <h2 id="install">{{cli.install}}</h2>
   <p>{{cli.installBody}}</p>
-  {{> brew-cli}}
+  {{#released}}{{> brew-cli}}{{/released}}{{#soon}}<p class="soon">{{soon.install}}</p>{{/soon}}
   <p>{{cli.needs}}</p>
 
   <h2 id="start">{{cli.start}}</h2>

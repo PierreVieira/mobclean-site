@@ -256,5 +256,7 @@
   "cli.tTerms": "The terms of use, in the language you pick: en, pt-BR or es.",
   "cli.tVersion": "The version you have.",
   "install.cliDocs": "See every command",
-  "foot.cli": "The command line"
+  "foot.cli": "The command line",
+  "soon.badge": "Coming soon",
+  "soon.install": "The install command and the download come with version 1.0.0, very soon."
 }

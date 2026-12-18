@@ -13,7 +13,9 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // Nothing is served anywhere until launch day, when the mobclean.app route goes in.
+  // The account that has mobclean.app: a deploy signed in to another one fails instead of landing there.
+  "account_id": "32581b51eb182800a87de6ecbb3f9957",
+  "routes": [{ "pattern": "mobclean.app", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false
 }

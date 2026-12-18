@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { RELEASED } from "../../scripts/build.mjs";
 
 // The browsers here run on any system: the page decides by navigator.platform.
 const platform = (page, name, touch = 0) => page.addInitScript(([name, touch]) => {
@@ -71,7 +72,19 @@ test("a menu closes with Escape and gives the focus back", async ({ page }) => {
   await expect(menu.locator("summary")).toBeFocused();
 });
 
+test("before the release, nothing offers to install", async ({ page }) => {
+  test.skip(RELEASED);
+  await page.goto("/");
+  await expect(page.locator(".badge")).toHaveText("Coming soon");
+  await expect(page.locator(".ways .soon")).toHaveCount(2);
+  for (const path of ["/", "/cli"]) {
+    await page.goto(path);
+    await expect(page.locator("[data-copy^=brew], a[href*='/releases/latest']")).toHaveCount(0);
+  }
+});
+
 test("the copy buttons copy their own command", async ({ page }) => {
+  test.skip(!RELEASED);
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text) => { window.copied = text; } } });
   });
@@ -85,6 +98,7 @@ test("the copy buttons copy their own command", async ({ page }) => {
 });
 
 test.describe("download", () => {
+  test.skip(!RELEASED);
   for (const [name, touch] of [["Win32", 0], ["Linux x86_64", 0], ["iPhone", 5], ["MacIntel", 5]]) {
     test(`${name} with ${touch} touch points gets a notice`, async ({ page }) => {
       await platform(page, name, touch);
