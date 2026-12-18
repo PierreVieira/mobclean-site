@@ -21,8 +21,15 @@
 <body>
 <a class="skip" href="#main">{{skip}}</a>
 
-<header class="top">
+<header class="top" data-top>
+  <div class="top-in">
   <a class="brand" href="{{> home}}"><img src="/icon.svg" width="32" height="32" alt="">mobclean</a>
+  <nav class="links" aria-label="{{nav.sections}}">
+    <a href="{{> home}}#decide">{{nav.decide}}</a>
+    <a href="{{> home}}#install">{{nav.install}}</a>
+    <a href="{{> home}}#faq">{{faq.title}}</a>
+    <a href="{{> home}}cli">{{nav.cli}}</a>
+  </nav>
   <nav class="tools" aria-label="{{nav.tools}}">
     <a class="tool" href="{{> repo}}" data-track="source_click" aria-label="{{nav.source}}">{{> github}}<span>GitHub</span></a>
     {{> language-menu}}
@@ -31,5 +38,7 @@
       <div class="list" role="group" aria-label="{{theme.label}}">{{> theme-buttons}}</div>
     </details>
   </nav>
+    {{#released}}<a class="button get" href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:app">{{nav.get}}</a>{{/released}}
+  </div>
 </header>
 

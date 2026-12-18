@@ -105,7 +105,7 @@
   </div>
 </section>
 
-<section class="block decide" aria-labelledby="decide-title">
+<section class="block decide" id="decide" aria-labelledby="decide-title">
   <div>
     <h2 id="decide-title">{{decide.title}}</h2>
     <p class="lead">{{decide.body}}</p>
@@ -202,7 +202,7 @@
   </div>
 </section>
 
-<section class="block faq" aria-labelledby="faq-title">
+<section class="block faq" id="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">{{faq.title}}</h2>
   <div>
     <details><summary>{{faq.1q}}</summary><p>{{faq.1a}}</p></details>
@@ -226,17 +226,4 @@
   </div>
 </section>
 </main>
-
-{{#released}}<dialog class="notice" data-notice aria-labelledby="notice-title">
-  <h2 id="notice-title">{{notice.title}}</h2>
-  <p>{{notice.body}}</p>
-  <div class="cta">
-    <button class="button" type="button" data-share data-track="share_link:share">{{hero.share}}</button>
-    <button class="button quiet" type="button" data-copy="https://mobclean.app/" data-track="share_link:copy" data-done="{{hero.copied}}"><span aria-live="polite">{{hero.copyLink}}</span></button>
-  </div>
-  <form method="dialog">
-    <a href="{{> repo}}/releases/latest" data-anyway data-track="download_click:anyway">{{notice.anyway}}</a>
-    <button type="submit">{{notice.close}}</button>
-  </form>
-</dialog>{{/released}}
 {{> foot}}

@@ -258,5 +258,10 @@
   "install.cliDocs": "Ver todos los comandos",
   "foot.cli": "La línea de comandos",
   "soon.badge": "Muy pronto",
-  "soon.install": "El comando de instalación y la descarga llegan con la versión 1.0.0, muy pronto."
+  "soon.install": "El comando de instalación y la descarga llegan con la versión 1.0.0, muy pronto.",
+  "nav.sections": "Secciones",
+  "nav.decide": "Cómo decide",
+  "nav.install": "Instalar",
+  "nav.cli": "Línea de comandos",
+  "nav.get": "Descargar"
 }

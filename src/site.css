@@ -41,13 +41,17 @@
   --text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, monospace;
   --gutter: clamp(16px, 4vw, 48px);
+  /* The header, always on screen. */
+  --bar: 64px;
+  /* What the story's caption takes under its window. */
+  --cap: 52px;
 }
 
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 20px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 h1, p, dl, dd { margin: 0; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
@@ -55,7 +59,16 @@ h1, p, dl, dd { margin: 0; }
 .skip:focus { top: 12px; }
 
 /* Header */
-.top { display: flex; align-items: center; justify-content: space-between; max-width: 1176px; margin: 0 auto; padding: 18px var(--gutter); }
+.top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid transparent; background: color-mix(in srgb, var(--page) 84%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: border-color .2s; }
+.top[data-scrolled] { border-color: var(--line); }
+.top-in { display: flex; align-items: center; gap: 12px; height: var(--bar); max-width: 1176px; margin: 0 auto; padding: 0 var(--gutter); }
+.links { display: flex; margin: 0 auto 0 20px; }
+.links a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 22px; color: var(--ink-2); font-size: .9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.links a:hover { color: var(--ink); background: var(--quiet); }
+/* The hero has its own download: this one comes when that one is out of sight. */
+.top .get { min-height: 40px; padding: 0 18px; font-size: .9375rem; white-space: nowrap; }
+[data-motion="on"] .top .get { transition: opacity .2s, visibility .2s, transform .18s; }
+.top:not([data-past]) .get { opacity: 0; visibility: hidden; }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 700 1.25rem var(--display); color: inherit; text-decoration: none; }
 .ico { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ico.solid { fill: currentColor; stroke: none; }
@@ -311,7 +324,7 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 /* Privacy policy and terms */
 .legal { max-width: calc(44rem + 2 * var(--gutter)); margin: 0 auto; padding: clamp(24px, 6vh, 64px) var(--gutter) 96px; overflow-wrap: break-word; }
 .legal h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
-.legal h2 { margin-top: 48px; font-size: 1.5rem; scroll-margin-top: 20px; }
+.legal h2 { margin-top: 48px; font-size: 1.5rem; scroll-margin-top: var(--bar); }
 .legal p, .legal ul { margin: 14px 0 0; }
 .legal ul { padding-left: 1.2em; }
 .legal li + li { margin-top: 8px; }
@@ -327,11 +340,11 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 
 /* The command line */
 .docs { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 72px; max-width: 1080px; margin: 0 auto; padding: clamp(24px, 6vh, 64px) var(--gutter) 96px; }
-.docs .toc { position: sticky; top: 24px; align-self: start; display: grid; }
+.docs .toc { position: sticky; top: calc(var(--bar) + 20px); align-self: start; display: grid; }
 .toc a { display: flex; align-items: center; min-height: 40px; color: var(--ink-2); font-size: .9375rem; text-decoration: none; }
 .toc a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .docs h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
-.docs h2 { margin-top: 60px; font-size: 1.75rem; scroll-margin-top: 20px; }
+.docs h2 { margin-top: 60px; font-size: 1.75rem; scroll-margin-top: var(--bar); }
 .docs h3 { margin-top: 32px; font-size: 1.1875rem; }
 .docs p { max-width: 66ch; margin-top: 12px; color: var(--ink-2); }
 .docs p a { color: var(--link); text-underline-offset: 3px; }
@@ -344,7 +357,7 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 
 /* The story, scrubbed by the scroll: site.js sets every transform. */
 [data-motion="on"] {
-  .story { height: calc(100svh + 1700px); padding-block: 0; margin-top: calc(-1 * var(--air) + 44px); --win: min(600px, 100svh - 130px); --air: calc((100svh - var(--win) - 52px) / 2); }
+  .story { height: calc(100svh + 1700px); padding-block: 0; margin-top: calc(-1 * var(--air) + 44px); --win: min(600px, 100svh - var(--bar) - var(--cap) - 32px); --air: calc(var(--bar) + (100svh - var(--bar) - var(--win) - var(--cap)) / 2); }
   .stage { position: sticky; top: 0; height: 100svh; padding-top: var(--air); }
   .window { position: relative; height: var(--win); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; background: var(--t-bg); }
   .term, .app { position: absolute; inset: 0; margin: 0; min-height: 0; border-radius: 0; box-shadow: none; }
@@ -373,6 +386,10 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
   100% { opacity: 0; transform: translate(var(--dx, 14px), -88px) scale(1.15); }
 }
 
+@media (max-width: 1060px) {
+  .links { display: none; }
+  .top .tools { margin-left: auto; }
+}
 @media (max-width: 1000px) {
   .detail { display: none; }
 }
@@ -384,8 +401,13 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
   .side { display: none; }
 }
 @media (max-width: 640px) {
+  :root { --bar: 56px; --cap: 98px; }
+  /* Room for the download: the footer has the link to GitHub too. */
+  .top:has(.get) a.tool { display: none; }
+  .top .get { padding: 0 14px; }
   .top .tool span { display: none; }
   .tools { gap: 0; }
+  .tool { padding: 0 8px; }
   .data dl div, .ref div { grid-template-columns: 1fr; }
   .decide li { grid-template-columns: 1fr; gap: 10px; }
   .cleans table, .cleans tbody, .cleans tr, .cleans tbody th, .cleans td { display: block; width: auto; }
@@ -415,6 +437,9 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
   .caption { align-items: flex-start; }
   .caption p { font-size: 1rem; }
   .tag { flex: none; }
-  [data-motion="on"] .story { --win: min(560px, 100svh - 150px); height: calc(100svh + 1200px); }
+  [data-motion="on"] .story { --win: min(560px, 100svh - var(--bar) - var(--cap) - 24px); height: calc(100svh + 1200px); }
   [data-motion="on"] .caption p[data-cap="app"] { right: 110px; }
+}
+@media (max-width: 350px) {
+  .top .get { display: none; }
 }
