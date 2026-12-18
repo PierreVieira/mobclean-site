@@ -8,13 +8,10 @@
       <a class="button quiet" href="{{> repo}}">{{> github}}{{hero.source}}</a>
     </div>
     <div class="brew on-mac">
-      <p id="brew">{{hero.brew}}</p>
-      <div class="command">
-        <code tabindex="0" aria-labelledby="brew"><i aria-hidden="true">$ </i><span data-command>brew install --cask pierrevieira/tap/mobclean</span></code>
-        <button type="button" data-copy="brew install --cask pierrevieira/tap/mobclean" data-done="{{hero.copied}}" title="{{hero.copy}}"><svg class="ico copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6A2.500 2.500 0 0 0 3.500 6v7A2.500 2.500 0 0 0 6 15.500h2.500"/></svg><svg class="ico done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span class="sr" aria-live="polite">{{hero.copy}}</span></button>
-      </div>
+      <p>{{hero.brew}}</p>
+      {{> brew-app}}
     </div>
-    <p class="note on-mac">{{hero.needs}}</p>
+    <p class="note on-mac">{{hero.needs}} <a href="#install">{{hero.justCli}}</a></p>
     <div class="cta on-other">
       <button class="button" type="button" data-share>{{hero.share}}</button>
       <button class="button quiet" type="button" data-copy="https://mobclean.app/" data-done="{{hero.copied}}"><span aria-live="polite">{{hero.copyLink}}</span></button>
@@ -97,6 +94,54 @@
       <p data-cap="app">{{story.app}}</p>
       <span class="tag">{{example}}</span>
     </div>
+  </div>
+</section>
+
+<section class="block install" id="install" aria-labelledby="install-title">
+  <h2 id="install-title">{{install.title}}</h2>
+  <p class="lead">{{install.body}}</p>
+  <div class="ways">
+    <div>
+      <h3>{{install.app}}</h3>
+      <p>{{install.appBody}}</p>
+      <ul>
+        <li>{{install.appHas1}}</li>
+        <li>{{install.appHas2}}</li>
+        <li>{{install.appNeeds}}</li>
+        <li>{{install.appUpdates}}</li>
+      </ul>
+      {{> brew-app}}
+      <p class="or"><a href="{{> repo}}/releases/latest">{{install.appDownload}}</a></p>
+    </div>
+    <div>
+      <h3>{{install.cli}}</h3>
+      <p>{{install.cliBody}}</p>
+      <ul>
+        <li>{{install.cliHas1}}</li>
+        <li>{{install.cliHas2}}</li>
+        <li>{{install.cliNeeds}}</li>
+        <li>{{install.cliUpdates}}</li>
+      </ul>
+      {{> brew-cli}}
+      <p class="or"><a href="{{> repo}}/releases/latest">{{install.cliDownload}}</a></p>
+    </div>
+  </div>
+  <p class="note">{{install.both}}</p>
+</section>
+
+<section class="block data" aria-labelledby="data-title">
+  <div>
+    <h2 id="data-title">{{data.title}}</h2>
+    <p class="lead">{{data.body}}</p>
+    <p class="lead"><a href="{{> home}}privacy">{{data.policy}}</a></p>
+  </div>
+  <div>
+    <h3>{{data.online}}</h3>
+    <dl>
+      <div><dt>{{data.prs}}</dt><dd>{{data.prsBody}}</dd></div>
+      <div><dt>{{data.git}}</dt><dd>{{data.gitBody}}</dd></div>
+      <div><dt>{{data.updates}}</dt><dd>{{data.updatesBody}}</dd></div>
+    </dl>
   </div>
 </section>
 

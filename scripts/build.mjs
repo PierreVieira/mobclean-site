@@ -45,6 +45,8 @@ export function build() {
 
   for (const language of LANGUAGES) {
     const strings = JSON.parse(read(`strings/${language.code}.json`));
+    // The two casks of the tap: the app, with the command inside it, and the command alone.
+    const brew = (cask) => render(read("src/parts/command.html").trimEnd().replaceAll("%cask%", cask), language, strings, {});
     // page: its address after the language's path; "" is the landing.
     const write = (page, template, blocks) => {
       const links = [`<a href="/${page}" data-lang="system">${escape(strings["language.system"])}</a>`];
@@ -58,6 +60,8 @@ export function build() {
         home: language.path,
         url: ORIGIN + language.path + page,
         repo: REPO,
+        "brew-app": brew("mobclean"),
+        "brew-cli": brew("mobclean-cli"),
         boot,
         languages: links.join(""),
         alternates: [...LANGUAGES, { code: "x-default", path: "/" }]
