@@ -1,9 +1,10 @@
-// Google Analytics of the site's own Firebase project. Off while MEASUREMENT_ID is empty: nothing is loaded or sent.
+// Google Analytics of the site's own Firebase project, mobclean-site. Only mobclean.app is counted: anywhere else, such as
+// `npm run dev` and the tests, nothing is loaded or sent.
 // docs/analytics.md lists every event.
 (() => {
-  const MEASUREMENT_ID = "";
+  const MEASUREMENT_ID = "G-5Q7NJ3X4MS";
   window.track = () => {};
-  if (!MEASUREMENT_ID) return;
+  if (location.hostname !== "mobclean.app") return;
 
   window.dataLayer = [];
   function gtag() { window.dataLayer.push(arguments); }
