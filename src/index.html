@@ -11,7 +11,7 @@
       <p>{{hero.brew}}</p>
       {{> brew-app}}
     </div>{{/released}}
-    <p class="note on-mac">{{hero.needs}} <a href="#install">{{hero.justCli}}</a></p>
+    <p class="note on-mac">{{hero.needs}}{{#released}} <a href="#install">{{hero.justCli}}</a>{{/released}}</p>
     <p class="note on-other">{{hero.phone}}</p>
   </div>
 </section>
@@ -166,7 +166,7 @@
         <li>{{install.appUpdates}}</li>
       </ul>
       {{#released}}{{> brew-app}}
-      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:app">{{install.appDownload}}</a></p>{{/released}}{{#soon}}<p class="soon">{{soon.install}}</p>
+      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:app">{{install.appDownload}}</a></p>{{/released}}{{#soon}}{{> soon}}
       {{/soon}}
     </div>
     <div>
@@ -179,8 +179,8 @@
         <li>{{install.cliUpdates}}</li>
       </ul>
       {{#released}}{{> brew-cli}}
-      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:command">{{install.cliDownload}}</a><br><a href="{{> home}}cli">{{install.cliDocs}}</a></p>{{/released}}{{#soon}}<p class="soon">{{soon.install}}</p>
-      <p class="or"><a href="{{> home}}cli">{{install.cliDocs}}</a></p>{{/soon}}
+      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only data-track="download_click:command">{{install.cliDownload}}</a></p>{{/released}}{{#soon}}{{> soon}}{{/soon}}
+      <p class="or"><a href="{{> home}}cli">{{install.cliDocs}}</a></p>
     </div>
   </div>
   <p class="note">{{install.both}}</p>
