@@ -1,6 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { RELEASED } from "../../scripts/build.mjs";
+import { existsSync, readFileSync } from "node:fs";
+
+// Whether the pages being served offer installs yet: read from the build itself, which may have been made either way.
+const RELEASED = existsSync("dist/index.html") && !readFileSync("dist/index.html", "utf8").includes('class="badge"');
 
 // The browsers here run on any system: the page decides by navigator.platform.
 const platform = (page, name, touch = 0) => page.addInitScript(([name, touch]) => {
