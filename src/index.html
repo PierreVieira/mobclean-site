@@ -1,37 +1,18 @@
-<!doctype html>
-<html lang="{{> lang}}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{title}}</title>
-<meta name="description" content="{{description}}">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#dcebf3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#07131b" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="{{> url}}">
-{{> alternates}}
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/sn-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-{{> boot}}
-<link rel="stylesheet" href="/site.css">
-<script src="/site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#main">{{skip}}</a>
-
-<header class="top">
-  <a class="brand" href="{{> path}}"><img src="/icon.svg" width="32" height="32" alt="">mobclean</a>
-  <nav class="langs" aria-label="{{nav.language}}">{{> languages}}</nav>
-</header>
-
-<main id="main">
+{{> head}}<main id="main">
 <section class="hero">
   <h1>{{hero.title}}</h1>
   <div class="hero-side">
     <p class="lead">{{hero.body}}</p>
     <div class="cta on-mac">
-      <a class="button" href="https://github.com/PierreVieira/mobclean/releases/latest">{{hero.download}}</a>
-      <button class="button quiet" type="button" data-copy="brew install --cask pierrevieira/tap/mobclean" data-done="{{hero.copied}}"><span aria-live="polite">{{hero.copy}}</span></button>
+      <a class="button" href="{{> repo}}/releases/latest">{{hero.download}}</a>
+      <a class="button quiet" href="{{> repo}}">{{> github}}{{hero.source}}</a>
+    </div>
+    <div class="brew on-mac">
+      <p id="brew">{{hero.brew}}</p>
+      <div class="command">
+        <code tabindex="0" aria-labelledby="brew"><i aria-hidden="true">$ </i><span data-command>brew install --cask pierrevieira/tap/mobclean</span></code>
+        <button type="button" data-copy="brew install --cask pierrevieira/tap/mobclean" data-done="{{hero.copied}}" title="{{hero.copy}}"><svg class="ico copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6A2.500 2.500 0 0 0 3.500 6v7A2.500 2.500 0 0 0 6 15.500h2.500"/></svg><svg class="ico done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span class="sr" aria-live="polite">{{hero.copy}}</span></button>
+      </div>
     </div>
     <p class="note on-mac">{{hero.needs}}</p>
     <div class="cta on-other">
@@ -118,6 +99,16 @@
     </div>
   </div>
 </section>
+
+<section class="source" aria-labelledby="source">
+  <div>
+    <h2 id="source">{{source.title}}</h2>
+    <p class="lead">{{source.body}}</p>
+  </div>
+  <div class="cta">
+    <a class="button" href="{{> repo}}">{{> github}}{{source.star}}</a>
+    <a class="button quiet" href="{{> repo}}/issues">{{source.issue}}</a>
+  </div>
+</section>
 </main>
-</body>
-</html>
+{{> foot}}

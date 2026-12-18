@@ -1,21 +1,61 @@
-// The page's behavior: copy and share buttons, the language picked, and the scroll story.
+// The page's behavior: the language and theme pickers, the copy and share buttons, and the scroll story.
 
+// Storage may be blocked: the choice then lasts for this page.
+const store = (key, value) => {
+  try { if (value) localStorage.setItem(key, value); else localStorage.removeItem(key); } catch { /* blocked */ }
+};
+const stored = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+
+// "System" forgets the choice and opens the English address, which boot.js takes to the browser's language.
 document.querySelectorAll("[data-lang]").forEach((link) => {
-  link.addEventListener("click", () => {
-    try { localStorage.setItem("lang", link.dataset.lang); } catch { /* storage blocked: the link still works */ }
+  const { lang } = link.dataset;
+  const current = document.documentElement.lang;
+  const system = !stored("lang") && mobcleanLanguage(null) === current;
+  if (lang === "system" ? system : !system && lang === current) link.setAttribute("aria-current", "true");
+  else link.removeAttribute("aria-current");
+  link.addEventListener("click", () => store("lang", lang === "system" ? null : lang));
+});
+
+document.querySelectorAll("[data-theme-set]").forEach((button, _, buttons) => {
+  const show = () => buttons.forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.themeSet === document.documentElement.dataset.theme);
+  });
+  show();
+  button.addEventListener("click", () => {
+    const theme = button.dataset.themeSet;
+    store("theme", theme === "system" ? null : theme);
+    mobcleanTheme(theme);
+    show();
+    closeMenu(button.closest("[data-menu]"));
   });
 });
+
+function closeMenu(menu) {
+  if (!menu?.open) return;
+  const focused = menu.contains(document.activeElement);
+  menu.open = false;
+  if (focused) menu.querySelector("summary").focus();
+}
+const menus = document.querySelectorAll("[data-menu]");
+addEventListener("click", (event) => menus.forEach((menu) => { if (!menu.contains(event.target)) menu.open = false; }));
+addEventListener("keydown", (event) => { if (event.key === "Escape") menus.forEach(closeMenu); });
 
 document.querySelectorAll("[data-copy]").forEach((button) => {
   const label = button.querySelector("span");
   const text = label.textContent;
   let timer;
   button.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(button.dataset.copy); } catch { return; }
+    try { await navigator.clipboard.writeText(button.dataset.copy); } catch {
+      // No clipboard: leave the command selected, ready for a Command-C.
+      const command = button.parentElement.querySelector("[data-command]");
+      if (command) getSelection().selectAllChildren(command);
+      return;
+    }
     button.style.minWidth = `${button.offsetWidth}px`;
+    button.classList.add("copied");
     label.textContent = button.dataset.done;
     clearTimeout(timer);
-    timer = setTimeout(() => { label.textContent = text; }, 2000);
+    timer = setTimeout(() => { label.textContent = text; button.classList.remove("copied"); }, 2000);
   });
 });
 
