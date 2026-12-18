@@ -27,8 +27,8 @@ On the day, in this order:
 
 1. Release mobclean 1.0.0 (in its repository: `docs/release.md`), with the app and the command already showing the legal
    texts, and install both casks once from the tap to see that they work.
-2. Change the `false` of `RELEASED` to `true` and merge: CI then runs the download and copy checks it
-   skips until that day.
+2. Change the `false` of `RELEASED` to `true`, run `npm run readme-hero`, and merge: CI then runs the download and copy
+   checks it skips until that day.
 3. Deploy, then check on mobclean.app: the three languages, a download, both brew commands, `/legal/privacy.en.md`, an
    unknown address, and the card of a shared link.
 
