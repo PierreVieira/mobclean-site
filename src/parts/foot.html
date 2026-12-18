@@ -1,0 +1,27 @@
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="{{> home}}"><img src="/icon.svg" width="32" height="32" alt="">mobclean</a>
+        <p>{{foot.tagline}}</p>
+      </div>
+      <nav aria-label="{{foot.links}}">
+        <a href="{{> home}}privacy">{{foot.privacy}}</a>
+        <a href="{{> home}}terms">{{foot.terms}}</a>
+        <a href="{{> repo}}/releases">{{foot.news}}</a>
+        <a href="{{> repo}}/issues">{{foot.support}}</a>
+        <a href="{{> repo}}">GitHub</a>
+      </nav>
+    </div>
+    <div class="foot-end">
+      <p>© 2026 Quartel Enterprise • PI Software LTDA • {{foot.license}}</p>
+      <div class="pickers">
+        {{> language-menu}}
+        <div class="segments themes" role="group" aria-label="{{theme.label}}">{{> theme-buttons}}</div>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

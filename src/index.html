@@ -1,0 +1,168 @@
+{{> head}}<main id="main">
+<section class="hero">
+  <h1>{{hero.title}}</h1>
+  <div class="hero-side">
+    <p class="lead">{{hero.body}}</p>
+    <div class="cta">
+      <a class="button" href="{{> repo}}/releases/latest" data-mac-only>{{> download}}{{hero.download}}</a>
+      <a class="button quiet" href="{{> repo}}">{{> github}}{{hero.source}}</a>
+    </div>
+    <div class="brew on-mac">
+      <p>{{hero.brew}}</p>
+      {{> brew-app}}
+    </div>
+    <p class="note on-mac">{{hero.needs}} <a href="#install">{{hero.justCli}}</a></p>
+    <p class="note on-other">{{hero.phone}}</p>
+  </div>
+</section>
+
+<section class="story" data-story>
+  <div class="stage">
+    <div class="window" data-window>
+
+      <div class="term" data-layer="term" role="group" aria-label="{{story.termLabel}}" lang="en">
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="lines">
+          <p class="line cmd"><span class="ps" aria-hidden="true">~/StudioProjects/app $</span> <span data-type>mobclean scan</span></p>
+          <p class="line head"><span data-t="title">Git worktrees</span></p>
+          <p class="line row rm"><b data-t="r1v">REMOVE</b><span class="s" data-t="r1s">3.4G</span><span class="n" data-t="r1n">remove-compose-multiplatform</span><span class="r" data-t="r1r">PR #1011 merged</span></p>
+          <p class="line row rm"><b data-t="r2v">REMOVE</b><span class="s" data-t="r2s">2.1G</span><span class="n" data-t="r2n">watch-page-drag-minimize</span><span class="r" data-t="r2r">PR #1006 merged</span></p>
+          <p class="line row rm"><b data-t="r3v">REMOVE</b><span class="s" data-t="r3s">1.8G</span><span class="n" data-t="r3n">shared-strings</span><span class="r" data-t="r3r">PR #1008 merged</span></p>
+          <p class="line row rv"><b data-t="r4v">REVIEW</b><span class="s" data-t="r4s">2.1G</span><span class="n" data-t="r4n">mac-app-sandbox</span><span class="r" data-t="r4r">3 unpushed commit(s), no PR</span></p>
+          <p class="line row rv"><b data-t="r5v">REVIEW</b><span class="s" data-t="r5s">1.2G</span><span class="n" data-t="r5n">episode-parts</span><span class="r" data-t="r5r">PR #1009 merged, but 2 commit(s) made after it were never pushed</span></p>
+          <p class="line row kp"><b data-t="r6v">KEEP</b><span class="s" data-t="r6s">0.9G</span><span class="n" data-t="r6n">ios-runner-retry</span><span class="r" data-t="r6r">PR #1010 open</span></p>
+          <p class="line head"><span data-t="android">Android emulators</span></p>
+          <p class="line row rm"><b>REMOVE</b><span class="s">13.7G</span><span class="n">App_watch_page_drag</span><span class="r">its task's PR #1006 merged</span></p>
+          <p class="line head wide"><span data-t="gradle">Old toolchain versions</span></p>
+          <p class="line row rm wide"><b>REMOVE</b><span class="s">21.3G</span><span class="n">.gradle/caches/9.8.2</span><span class="r">Gradle 9.8.2 caches; no project on this Mac uses that version</span></p>
+          <p class="line total">REMOVE frees <em class="wide-only">42.3G</em><em class="narrow-only">21.0G</em>. REVIEW holds 3.3G more.</p>
+          <p class="line end" aria-hidden="true"><span class="ps">~/StudioProjects/app $</span> <span class="cursor" data-cursor><i></i><i></i><i></i></span></p>
+        </div>
+      </div>
+
+      <div class="app" data-layer="app" aria-hidden="true" inert>
+        <div class="side">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <p class="item"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 12V3M12 12l7 5"/></svg>{{app.overview}}</p>
+          <p class="group">{{app.agentTasks}}</p>
+          <p class="item on"><svg viewBox="0 0 24 24"><path d="M6 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 16.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 7.5v9M18 10c0 4-6 3.5-11 7"/></svg>{{app.worktrees}}<span>6</span></p>
+          <p class="item"><svg viewBox="0 0 24 24"><path d="M8.5 2.5h7a2.5 2.5 0 0 1 2.5 2.5v14a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19V5a2.5 2.5 0 0 1 2.5-2.5zM10.5 18.5h3"/></svg><em data-t="android">{{app.android}}</em><span>1</span></p>
+          <p class="item"><svg viewBox="0 0 24 24"><path d="M9 2.5h6a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3zM10 4.5h4"/></svg>{{app.ios}}<span>0</span></p>
+          <p class="group">{{app.toolchains}}</p>
+          <p class="item"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6zM11 7L3.5 14.5a2 2 0 0 0 0 3l3 3a2 2 0 0 0 3 0L17 13"/></svg>{{app.xcode}}<span>0</span></p>
+          <p class="item"><svg viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.8 7.4L12 12l8.2-4.6M12 12v9.4"/></svg><em data-t="gradle">{{app.gradle}}</em><span>1</span></p>
+          <p class="item last"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4h4M12 7.5V12l3 2"/></svg>{{app.history}}</p>
+        </div>
+        <div class="body">
+          <div class="bar">
+            <div class="heading"><strong data-t="title">{{app.worktrees}}</strong><small>{{app.sub}}</small></div>
+            <span class="pillbtn">{{app.scan}}</span>
+            <span class="pillbtn primary">{{app.clean}}</span>
+          </div>
+          <div class="cols">
+            <div class="rows">
+              <div class="arow rm"><i class="check"></i><b data-t="r1v">{{app.remove}}</b><span class="txt"><strong data-t="r1n">remove-compose-multiplatform</strong><small data-t="r1r">{{app.r1}}</small></span><span class="s" data-t="r1s" data-end>{{gb 3.4}}</span></div>
+              <div class="arow rm sel"><i class="check"></i><b data-t="r2v">{{app.remove}}</b><span class="txt"><strong data-t="r2n">watch-page-drag-minimize</strong><small data-t="r2r">{{app.r2}}</small></span><span class="s" data-t="r2s" data-end>{{gb 2.1}}</span></div>
+              <div class="arow rm"><i class="check"></i><b data-t="r3v">{{app.remove}}</b><span class="txt"><strong data-t="r3n">shared-strings</strong><small data-t="r3r">{{app.r3}}</small></span><span class="s" data-t="r3s" data-end>{{gb 1.8}}</span></div>
+              <div class="arow rv"><i class="check off"></i><b data-t="r4v">{{app.review}}</b><span class="txt"><strong data-t="r4n">mac-app-sandbox</strong><small data-t="r4r">{{app.r4}}</small></span><span class="s" data-t="r4s" data-end>{{gb 2.1}}</span></div>
+              <div class="arow rv"><i class="check off"></i><b data-t="r5v">{{app.review}}</b><span class="txt"><strong data-t="r5n">episode-parts</strong><small data-t="r5r">{{app.r5}}</small></span><span class="s" data-t="r5s" data-end>{{gb 1.2}}</span></div>
+              <div class="arow kp"><i class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><b data-t="r6v">{{app.keep}}</b><span class="txt"><strong data-t="r6n">ios-runner-retry</strong><small data-t="r6r">{{app.r6}}</small></span><span class="s" data-t="r6s" data-end>{{gb 0.9}}</span></div>
+            </div>
+            <div class="detail" data-detail>
+              <span class="kicker">{{app.kicker}}</span>
+              <strong>watch-page-drag-minimize</strong>
+              <p>{{app.why}}</p>
+              <dl>
+                <div><dt>{{app.pr}}</dt><dd>{{app.prValue}}</dd></div>
+                <div><dt>{{app.uncommitted}}</dt><dd>{{app.none}}</dd></div>
+                <div class="full"><dt>{{app.branch}}</dt><dd>feature/watch-page-drag</dd></div>
+              </dl>
+              <div class="linked"><small>{{app.linked}}</small><span>App_watch_page_drag <em>{{gb 13.7}}</em></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rim" data-rim aria-hidden="true"></div>
+    </div>
+    <div class="caption">
+      <p data-cap="term">{{story.term}}</p>
+      <p data-cap="app">{{story.app}}</p>
+      <span class="tag">{{example}}</span>
+    </div>
+  </div>
+</section>
+
+<section class="block install" id="install" aria-labelledby="install-title">
+  <h2 id="install-title">{{install.title}}</h2>
+  <p class="lead">{{install.body}}</p>
+  <div class="ways">
+    <div>
+      <h3>{{install.app}}</h3>
+      <p>{{install.appBody}}</p>
+      <ul>
+        <li>{{install.appHas1}}</li>
+        <li>{{install.appHas2}}</li>
+        <li>{{install.appNeeds}}</li>
+        <li>{{install.appUpdates}}</li>
+      </ul>
+      {{> brew-app}}
+      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only>{{install.appDownload}}</a></p>
+    </div>
+    <div>
+      <h3>{{install.cli}}</h3>
+      <p>{{install.cliBody}}</p>
+      <ul>
+        <li>{{install.cliHas1}}</li>
+        <li>{{install.cliHas2}}</li>
+        <li>{{install.cliNeeds}}</li>
+        <li>{{install.cliUpdates}}</li>
+      </ul>
+      {{> brew-cli}}
+      <p class="or"><a href="{{> repo}}/releases/latest" data-mac-only>{{install.cliDownload}}</a></p>
+    </div>
+  </div>
+  <p class="note">{{install.both}}</p>
+</section>
+
+<section class="block data" aria-labelledby="data-title">
+  <div>
+    <h2 id="data-title">{{data.title}}</h2>
+    <p class="lead">{{data.body}}</p>
+    <p class="lead"><a href="{{> home}}privacy">{{data.policy}}</a></p>
+  </div>
+  <div>
+    <h3>{{data.online}}</h3>
+    <dl>
+      <div><dt>{{data.prs}}</dt><dd>{{data.prsBody}}</dd></div>
+      <div><dt>{{data.git}}</dt><dd>{{data.gitBody}}</dd></div>
+      <div><dt>{{data.updates}}</dt><dd>{{data.updatesBody}}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="source" aria-labelledby="source">
+  <div>
+    <h2 id="source">{{source.title}}</h2>
+    <p class="lead">{{source.body}}</p>
+  </div>
+  <div class="cta">
+    <a class="button" href="{{> repo}}">{{> github}}{{source.star}}</a>
+    <a class="button quiet" href="{{> repo}}/issues">{{source.issue}}</a>
+  </div>
+</section>
+</main>
+
+<dialog class="notice" data-notice aria-labelledby="notice-title">
+  <h2 id="notice-title">{{notice.title}}</h2>
+  <p>{{notice.body}}</p>
+  <div class="cta">
+    <button class="button" type="button" data-share>{{hero.share}}</button>
+    <button class="button quiet" type="button" data-copy="https://mobclean.app/" data-done="{{hero.copied}}"><span aria-live="polite">{{hero.copyLink}}</span></button>
+  </div>
+  <form method="dialog">
+    <a href="{{> repo}}/releases/latest" data-anyway>{{notice.anyway}}</a>
+    <button type="submit">{{notice.close}}</button>
+  </form>
+</dialog>
+{{> foot}}

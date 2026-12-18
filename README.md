@@ -1,2 +1,25 @@
 # mobclean-site
-The landing page of mobclean, at mobclean.app
+
+The landing page of [mobclean](https://github.com/PierreVieira/mobclean), at mobclean.app from the release of 1.0.0.
+
+Plain HTML, CSS and JavaScript, served by a Cloudflare Worker with static assets. `scripts/build.mjs` writes one page
+per language to `dist/` from `src/` and `strings/<language>.json`: `/` (English), `/pt-br/` and `/es/`. Each has its
+`privacy` and `terms` pages, from the Markdown in `static/legal/`, which the app and the command are to read too: see
+[`docs/legal.md`](docs/legal.md).
+
+```bash
+npm install
+npm run dev   # http://localhost:8787
+```
+
+## Checks
+
+CI runs these on every pull request:
+
+```bash
+npm test            # builds; translations complete, links lead somewhere, legal texts match across languages
+npm run test:html   # HTML validity
+npm run test:e2e    # Chromium and WebKit: pickers, copy, download notice, story, accessibility, narrow screens
+```
+
+The last one needs `npx playwright install chromium webkit` once, and uses a `npm run dev` that is already running.

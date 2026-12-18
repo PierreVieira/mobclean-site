@@ -1,0 +1,19 @@
+{
+  "name": "mobclean-site",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  // dist/ isn't in git: scripts/build.mjs writes one page per language from src/ and strings/, before every
+  // `wrangler dev` and `wrangler deploy`.
+  "build": {
+    "command": "node scripts/build.mjs",
+    "watch_dir": ["src", "strings", "static", "scripts"]
+  },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Nothing is served anywhere until launch day, when the mobclean.app route goes in.
+  "workers_dev": false,
+  "preview_urls": false
+}
