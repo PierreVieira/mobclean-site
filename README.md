@@ -27,3 +27,9 @@ npm run test:e2e    # Chromium and WebKit, and Firefox in CI: pickers, copy, dow
 ```
 
 The last one needs `npx playwright install chromium webkit` once, and uses a `npm run dev` that is already running.
+
+`main` takes changes only through pull requests with those checks green. Claude also reviews each pull request when it
+opens ([Quartel-Enterprise/ai-review](https://github.com/Quartel-Enterprise/ai-review), as in the mobclean repository):
+it pushes the fixes it can make and comments the rest. It needs the
+[Claude GitHub App](https://github.com/apps/claude) on this repository and the `CLAUDE_CODE_OAUTH_TOKEN` secret, from
+`claude setup-token`. A pull request that changes `ai-review.yml` itself isn't reviewed.
