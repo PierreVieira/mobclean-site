@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { LANGUAGES, ORIGIN } from "../scripts/build.mjs";
+import { LANGUAGES, ORIGIN, RELEASED } from "../scripts/build.mjs";
 import { legal } from "../scripts/legal.mjs";
 
 const read = (path) => readFileSync(path, "utf8");
@@ -79,14 +79,31 @@ test("llms.txt has its shape, and its links lead somewhere", () => {
   for (const [, path] of text.matchAll(/\(https:\/\/mobclean\.app\/([^)]+)\)/g)) assert.ok(existsSync(`dist/${path}`), path);
 });
 
-test("the Markdown pages say what the pages do", () => {
+test("the Markdown pages say all the pages do, and link to Markdown", () => {
+  const flat = (text) => text.replace(/[*`]|\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ");
+  // Only buttons, badges and what another device shows stay out.
+  const left = ["soon.badge", "hero.phone", "hero.justCli"];
   for (const { code, path } of LANGUAGES) {
-    const landing = read(join("dist", path, "index.md"));
-    for (const key of Object.keys(strings.en).filter((k) => /^(faq|decide)\.\d[qa]$|^safe\.\d[tb]$/.test(k))) assert.ok(landing.includes(strings[code][key]), `${code} ${key}`);
-    const cli = read(join("dist", path, "cli.md"));
-    for (const key of Object.keys(strings.en).filter((k) => /^cli\.([fjx]([A-Z]|\d)|v[RK])/.test(k))) assert.ok(cli.includes(strings[code][key]), `${code} ${key}`);
-    for (const text of [landing, cli]) assert.doesNotMatch(text, /undefined|\{\{|<\/?\w+>|&\w+;/);
+    for (const [template, file] of [["src/index.html", "index.md"], ["src/cli.html", "cli.md"]]) {
+      const text = read(join("dist", path, file));
+      const shown = read(template)
+        .replace(/<section class="story"[\s\S]*?<\/section>|<nav class="toc"[\s\S]*?<\/nav>/g, "")
+        .replace(RELEASED ? /\{\{#soon\}\}[\s\S]*?\{\{\/soon\}\}/g : /\{\{#released\}\}[\s\S]*?\{\{\/released\}\}/g, "")
+        .replace(/<[^>]+>/g, " ");
+      const keys = [...shown.matchAll(/\{\{([\w.-]+)\}\}/g)].map(([, key]) => key).filter((key) => !left.includes(key));
+      assert.ok(keys.length > 20, template);
+      for (const key of keys) assert.ok(flat(text).includes(flat(strings[code][key])), `${code} ${file} ${key}`);
+      assert.doesNotMatch(text, /undefined|\{\{|<\/?[a-z][^>]*>|&\w+;/);
+      for (const [, to] of text.matchAll(/\]\(https:\/\/mobclean\.app\/([^)]*)\)/g)) assert.ok(to.endsWith(".md") && existsSync(`dist/${to}`), to);
+    }
+    assert.match(read(join("dist", path, "index.md")), /```bash\nmobclean history\n# .+\nmobclean restore ID\n# .+\n```/);
   }
+});
+
+test("llms.txt offers commands only once they work, the same ones as /cli", () => {
+  const commands = [...read("dist/llms.txt").matchAll(/`((?:mobclean|brew) [^`]+)`/g)].map(([, command]) => command);
+  assert.equal(commands.length > 0, RELEASED);
+  for (const command of commands) assert.ok(read("dist/cli.md").includes(command) || read("dist/index.md").includes(command), command);
 });
 
 test("every event is in docs/analytics.md", () => {
