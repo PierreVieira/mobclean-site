@@ -13,6 +13,9 @@ per language to `dist/` from `src/` and `strings/<language>.json`: `/` (English)
 [`docs/legal.md`](docs/legal.md). `/cli` documents the command: its commands and flags come from the mobclean
 repository's `README.md` and `mobclean --help`, so a change there needs one in `src/cli.html` and the three `strings/`.
 
+For AI agents, the build also writes `/llms.txt` and each language's landing and `/cli` as Markdown (`/index.md`,
+`/cli.md`), from the pages themselves: `scripts/agents.mjs`.
+
 ```bash
 npm install
 npm run dev   # http://localhost:8787

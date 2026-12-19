@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { LANGUAGES, ORIGIN } from "../scripts/build.mjs";
+import { LANGUAGES, ORIGIN, RELEASED } from "../scripts/build.mjs";
 import { legal } from "../scripts/legal.mjs";
 
 const read = (path) => readFileSync(path, "utf8");
@@ -68,6 +68,42 @@ test("a shared link has its image, and the sitemap every page", () => {
     const png = readFileSync(`dist/social/${code}.png`);
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], code);
   }
+});
+
+test("llms.txt has its shape, and its links lead somewhere", () => {
+  const text = read("dist/llms.txt");
+  assert.match(text, /^# mobclean\n\n> .+\n/);
+  for (const section of text.split(/^## .+$/m).slice(1)) {
+    for (const line of section.trim().split("\n")) assert.match(line, /^- \[[^\]]+\]\(https:\/\/[^)]+\)(: .+)?$/);
+  }
+  for (const [, path] of text.matchAll(/\(https:\/\/mobclean\.app\/([^)]+)\)/g)) assert.ok(existsSync(`dist/${path}`), path);
+});
+
+test("the Markdown pages say all the pages do, and link to Markdown", () => {
+  const flat = (text) => text.replace(/[*`]|\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ");
+  // Only buttons, badges and what another device shows stay out.
+  const left = ["soon.badge", "hero.phone", "hero.justCli"];
+  for (const { code, path } of LANGUAGES) {
+    for (const [template, file] of [["src/index.html", "index.md"], ["src/cli.html", "cli.md"]]) {
+      const text = read(join("dist", path, file));
+      const shown = read(template)
+        .replace(/<section class="story"[\s\S]*?<\/section>|<nav class="toc"[\s\S]*?<\/nav>/g, "")
+        .replace(RELEASED ? /\{\{#soon\}\}[\s\S]*?\{\{\/soon\}\}/g : /\{\{#released\}\}[\s\S]*?\{\{\/released\}\}/g, "")
+        .replace(/<[^>]+>/g, " ");
+      const keys = [...shown.matchAll(/\{\{([\w.-]+)\}\}/g)].map(([, key]) => key).filter((key) => !left.includes(key));
+      assert.ok(keys.length > 20, template);
+      for (const key of keys) assert.ok(flat(text).includes(flat(strings[code][key])), `${code} ${file} ${key}`);
+      assert.doesNotMatch(text, /undefined|\{\{|<\/?[a-z][^>]*>|&\w+;/);
+      for (const [, to] of text.matchAll(/\]\(https:\/\/mobclean\.app\/([^)]*)\)/g)) assert.ok(to.endsWith(".md") && existsSync(`dist/${to}`), to);
+    }
+    assert.match(read(join("dist", path, "index.md")), /```bash\nmobclean history\n# .+\nmobclean restore ID\n# .+\n```/);
+  }
+});
+
+test("llms.txt offers commands only once they work, the same ones as /cli", () => {
+  const commands = [...read("dist/llms.txt").matchAll(/`((?:mobclean|brew) [^`]+)`/g)].map(([, command]) => command);
+  assert.equal(commands.length > 0, RELEASED);
+  for (const command of commands) assert.ok(read("dist/cli.md").includes(command) || read("dist/index.md").includes(command), command);
 });
 
 test("every event is in docs/analytics.md", () => {

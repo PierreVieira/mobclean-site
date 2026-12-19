@@ -1,9 +1,10 @@
 // Writes the site to dist/: the landing and the two legal pages in each language, from src/, strings/<language>.json and
-// static/legal/, plus static/ as it is.
+// static/legal/, plus static/ as it is, and what AI agents read instead (scripts/agents.mjs).
 // A page is complete in its own language before any script runs, at its own address, so search engines index each one.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { llmsTxt, markdown } from "./agents.mjs";
 import { legal } from "./legal.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -56,6 +57,9 @@ function addresses(page, language, strings, { title, description }) {
   ].join("\n");
 }
 
+// A page's Markdown, by its address from the site's root.
+const markdownOf = (page, language) => (page === "privacy" || page === "terms" ? `/legal/${page}.${language.code}.md` : `${language.path}${page || "index"}.md`);
+
 export function build() {
   const dist = join(root, "dist");
   // `wrangler dev` may be building at the same time.
@@ -91,15 +95,30 @@ export function build() {
         boot,
         languages: links.join(""),
         addresses: page === "404" ? '<meta name="robots" content="noindex">' : addresses(page, language, strings, blocks),
+        // The same page for a program: no page not found has one.
+        markdown: page === "404" ? "" : `<link rel="alternate" type="text/markdown" href="${markdownOf(page, language)}">`,
         ...blocks,
       });
       mkdirSync(join(dist, language.path), { recursive: true });
       writeFileSync(join(dist, language.path, `${page || "index"}.html`), html);
+      if (page === "" || page === "cli") {
+        // A link to a page goes to its Markdown; one to a place in this same page, nowhere.
+        const link = (href) => {
+          if (!href.startsWith("/")) return href.startsWith("#") ? null : href;
+          return ORIGIN + markdownOf(href.slice(language.path.length), language);
+        };
+        writeFileSync(join(dist, markdownOf(page, language)), markdown(html, link));
+      }
     };
 
     write("404", "src/404.html", { title: escape(`${strings["lost.title"]} · mobclean`), description: escape(strings["lost.body"]) });
     write("", "src/index.html", { title: escape(strings.title), description: escape(strings.description) });
     write("cli", "src/cli.html", { title: escape(`${strings["cli.title"]} · mobclean`), description: escape(strings["cli.meta"]) });
+    if (language.code === "en") {
+      const command = (cask) => read("src/parts/command.html").match(/<span data-command>([^<]+)</)[1].replaceAll("%cask%", cask);
+      const install = { app: command("mobclean"), cli: command("mobclean-cli") };
+      writeFileSync(join(dist, "llms.txt"), llmsTxt(strings, { origin: ORIGIN, repo: REPO, languages: LANGUAGES, released: RELEASED, install }));
+    }
     for (const page of ["privacy", "terms"]) {
       const file = `static/legal/${page}.${language.code}.md`;
       const text = legal(read(file), { file, home: language.path, escape });
