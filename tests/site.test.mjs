@@ -70,6 +70,25 @@ test("a shared link has its image, and the sitemap every page", () => {
   }
 });
 
+test("llms.txt has its shape, and its links lead somewhere", () => {
+  const text = read("dist/llms.txt");
+  assert.match(text, /^# mobclean\n\n> .+\n/);
+  for (const section of text.split(/^## .+$/m).slice(1)) {
+    for (const line of section.trim().split("\n")) assert.match(line, /^- \[[^\]]+\]\(https:\/\/[^)]+\)(: .+)?$/);
+  }
+  for (const [, path] of text.matchAll(/\(https:\/\/mobclean\.app\/([^)]+)\)/g)) assert.ok(existsSync(`dist/${path}`), path);
+});
+
+test("the Markdown pages say what the pages do", () => {
+  for (const { code, path } of LANGUAGES) {
+    const landing = read(join("dist", path, "index.md"));
+    for (const key of Object.keys(strings.en).filter((k) => /^(faq|decide)\.\d[qa]$|^safe\.\d[tb]$/.test(k))) assert.ok(landing.includes(strings[code][key]), `${code} ${key}`);
+    const cli = read(join("dist", path, "cli.md"));
+    for (const key of Object.keys(strings.en).filter((k) => /^cli\.([fjx]([A-Z]|\d)|v[RK])/.test(k))) assert.ok(cli.includes(strings[code][key]), `${code} ${key}`);
+    for (const text of [landing, cli]) assert.doesNotMatch(text, /undefined|\{\{|<\/?\w+>|&\w+;/);
+  }
+});
+
 test("every event is in docs/analytics.md", () => {
   const sources = ["src/index.html", "src/site.js", "src/demo.js", "src/analytics.js", ...readdirSync("src/parts").map((f) => `src/parts/${f}`)].map(read).join("\n");
   const events = new Set([...sources.matchAll(/data-track="([a-z_]+)|track\("([a-z_]+)"/g)].map((m) => m[1] ?? m[2]));

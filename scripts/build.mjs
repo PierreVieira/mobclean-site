@@ -1,9 +1,10 @@
 // Writes the site to dist/: the landing and the two legal pages in each language, from src/, strings/<language>.json and
-// static/legal/, plus static/ as it is.
+// static/legal/, plus static/ as it is, and what AI agents read instead (scripts/agents.mjs).
 // A page is complete in its own language before any script runs, at its own address, so search engines index each one.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { cliMarkdown, landingMarkdown, llmsTxt } from "./agents.mjs";
 import { legal } from "./legal.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -95,11 +96,15 @@ export function build() {
       });
       mkdirSync(join(dist, language.path), { recursive: true });
       writeFileSync(join(dist, language.path, `${page || "index"}.html`), html);
+      return html;
     };
 
     write("404", "src/404.html", { title: escape(`${strings["lost.title"]} · mobclean`), description: escape(strings["lost.body"]) });
     write("", "src/index.html", { title: escape(strings.title), description: escape(strings.description) });
-    write("cli", "src/cli.html", { title: escape(`${strings["cli.title"]} · mobclean`), description: escape(strings["cli.meta"]) });
+    const cli = write("cli", "src/cli.html", { title: escape(`${strings["cli.title"]} · mobclean`), description: escape(strings["cli.meta"]) });
+    writeFileSync(join(dist, language.path, "index.md"), landingMarkdown(strings, RELEASED));
+    writeFileSync(join(dist, language.path, "cli.md"), cliMarkdown(cli));
+    if (language.code === "en") writeFileSync(join(dist, "llms.txt"), llmsTxt(strings, { origin: ORIGIN, repo: REPO, languages: LANGUAGES, released: RELEASED }));
     for (const page of ["privacy", "terms"]) {
       const file = `static/legal/${page}.${language.code}.md`;
       const text = legal(read(file), { file, home: language.path, escape });
