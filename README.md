@@ -22,7 +22,7 @@ npm run dev   # http://localhost:8787
 ```
 
 More: [deploying and launch day](docs/deploy.md), [analytics and its events](docs/analytics.md),
-[legal texts](docs/legal.md). After a change to the look, `npm run social` draws the images of shared links again, and
+[legal texts](docs/legal.md), [checks and merging when green](docs/ci.md). After a change to the look, `npm run social` draws the images of shared links again, and
 `npm run readme-hero` the image above, which is the page itself.
 
 ## Checks
