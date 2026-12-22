@@ -72,7 +72,6 @@ h1, p, dl, dd { margin: 0; }
 html[data-theme] .top:not([data-past]) .get { opacity: 0; visibility: hidden; }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 700 1.25rem var(--display); color: inherit; text-decoration: none; }
 .ico { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ico.solid { fill: currentColor; stroke: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .tools { display: flex; align-items: center; gap: 4px; }
 .tools:last-child { margin-right: -10px; }
@@ -151,6 +150,9 @@ h1 { font: 800 clamp(2.4rem, 4.9vw, 3.95rem)/1.04 var(--display); letter-spacing
 
 .app { position: relative; display: flex; min-height: 560px; background: var(--a-bg); color: var(--a-ink); font: 13px/1.35 var(--text); }
 .app svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* After .ico and .app svg, which it overrides. A logo fills its box, so in the app it is drawn smaller to sit with the line icons. */
+svg.solid { fill: currentColor; stroke: none; }
+.app svg.solid { transform: scale(.85); }
 .app em { font-style: normal; }
 .side { flex: none; width: 224px; margin: 8px; padding: 12px 10px; border-radius: 13px; background: var(--a-side); display: flex; flex-direction: column; gap: 2px; }
 .side .lights { padding: 0 4px 16px 2px; }
@@ -316,6 +318,7 @@ h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.1 var(--display); lette
 .foot p a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
 .foot p a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .foot-end { align-items: center; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.foot-credits { margin-top: 16px; font-size: .8125rem; }
 .pickers { display: flex; flex-wrap: wrap; gap: 10px; }
 .foot .menu .tool { padding: 0 16px; background: var(--quiet); color: var(--ink); }
 .foot .list { top: auto; bottom: calc(100% + 6px); right: auto; left: 0; }
