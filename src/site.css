@@ -151,6 +151,7 @@ h1 { font: 800 clamp(2.4rem, 4.9vw, 3.95rem)/1.04 var(--display); letter-spacing
 
 .app { position: relative; display: flex; min-height: 560px; background: var(--a-bg); color: var(--a-ink); font: 13px/1.35 var(--text); }
 .app svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.app svg.solid { fill: currentColor; stroke: none; }
 .app em { font-style: normal; }
 .side { flex: none; width: 224px; margin: 8px; padding: 12px 10px; border-radius: 13px; background: var(--a-side); display: flex; flex-direction: column; gap: 2px; }
 .side .lights { padding: 0 4px 16px 2px; }
